@@ -287,6 +287,126 @@
             .nav-links { gap: 15px; }
             .hero-text h1 { font-size: 2.2rem; }
         }
+        /* Article #2 - Interaktif COPQ Simülatörü & Tablo */
+.sp-table-wrap {
+    overflow-x: auto;
+    margin: 18px 0;
+}
+.sp-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    font-family: monospace;
+}
+.sp-table th, .sp-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    text-align: left;
+}
+.sp-table th {
+    opacity: 0.75;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-size: 0.78rem;
+}
+.sp-sim-box {
+    margin: 24px 0;
+    padding: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.03);
+}
+.sp-sim-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+    font-family: monospace;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    opacity: 0.9;
+}
+.sp-sim-controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+}
+.sp-control-group label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    margin-bottom: 6px;
+}
+.sp-control-group input[type="range"] {
+    width: 100%;
+    accent-color: #38bdf8;
+    cursor: pointer;
+}
+.sp-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+.sp-bar-row {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+.sp-bar-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    font-family: monospace;
+}
+.sp-bar-track {
+    width: 100%;
+    height: 22px;
+    background: rgba(255, 255, 255, 0.07);
+    border-radius: 4px;
+    overflow: hidden;
+    display: flex;
+}
+.sp-bar-mat {
+    background: #38bdf8;
+    height: 100%;
+    transition: width 0.25s ease;
+}
+.sp-bar-copq {
+    background: #f43f5e;
+    height: 100%;
+    transition: width 0.25s ease;
+}
+.sp-legend {
+    display: flex;
+    gap: 16px;
+    font-size: 0.78rem;
+    opacity: 0.8;
+    margin-bottom: 14px;
+    font-family: monospace;
+}
+.sp-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    margin-right: 6px;
+}
+.sp-verdict {
+    padding: 12px 14px;
+    border-left: 3px solid #38bdf8;
+    background: rgba(56, 189, 248, 0.08);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+.sp-winner-tag {
+    color: #4ade80;
+    font-weight: 700;
+}
     </style>
 </head>
 <body class="lang-en"> <div class="wave-bg"></div>
@@ -342,6 +462,151 @@
                 <span class="lang-en">Monthly Articles & Insights</span>
                 <span class="lang-tr">Aylık Makaleler & İncelemeler</span>
             </h2>
+
+            <div class="article-node">
+    <div class="article-meta">
+        <span class="lang-en">July 2026 | Article #2</span>
+        <span class="lang-tr">Temmuz 2026 | Makale #2</span>
+    </div>
+
+    <h3 class="article-title">
+        <span class="lang-en">The Illusion of the Lowest Unit Price: Price vs. Defect Rate</span>
+        <span class="lang-tr">En Düşük Birim Fiyat Yanılsaması: Fiyat ve Hata Oranı Karşılaştırması</span>
+    </h3>
+
+    <div class="article-body collapsed" id="article2">
+        <p>
+            <span class="lang-en">
+                In manufacturing procurement, selecting a supplier based solely on the lowest quoted unit price is one of the most expensive mistakes an engineering team can make. A lower tag price frequently hides a higher defect rate, quietly inflating scrap, incoming inspection labor, and line stoppages.
+            </span>
+            <span class="lang-tr">
+                Üretim satın almasında yalnızca en düşük birim fiyata göre tedarikçi seçmek, bir mühendislik ekibinin yapabileceği en pahalı hatalardan biridir. Düşük etiket fiyatı çoğu zaman yüksek bir hata oranını gizler; bu da fire, giriş kalite kontrol işçiliği ve hat duruşlarını sessizce şişirir.
+            </span>
+        </p>
+
+        <h4>
+            <span class="lang-en">1. Effective Cost per Good Part (Yield-Adjusted)</span>
+            <span class="lang-tr">1. Sağlam Parça Başına Efektif Maliyet (Verim Düzeltmeli)</span>
+        </h4>
+        <p>
+            <span class="lang-en">
+                When defective units are scrapped, total spend is absorbed solely by the good parts reaching assembly: <code>Effective Cost = Unit Price / (1 - p)</code>. For a 1,250 good-unit requirement:
+            </span>
+            <span class="lang-tr">
+                Hatalı parçalar hurdaya ayrıldığında toplam harcama yalnızca montaja ulaşan sağlam parçaların sırtına biner: <code>Efektif Maliyet = Birim Fiyat / (1 - p)</code>. 1.250 sağlam parça ihtiyacı için tablo şu şekilde oluşur:
+            </span>
+        </p>
+
+        <div class="sp-table-wrap">
+            <table class="sp-table">
+                <thead>
+                    <tr>
+                        <th><span class="lang-en">Supplier</span><span class="lang-tr">Tedarikçi</span></th>
+                        <th><span class="lang-en">Unit Price</span><span class="lang-tr">Birim Fiyat</span></th>
+                        <th><span class="lang-en">Defect (p)</span><span class="lang-tr">Hata (p)</span></th>
+                        <th><span class="lang-en">Effective Cost</span><span class="lang-tr">Efektif Fiyat</span></th>
+                        <th><span class="lang-en">Defects</span><span class="lang-tr">Fire (Adet)</span></th>
+                        <th><span class="lang-en">Material Spend</span><span class="lang-tr">Malzeme Tutarı</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Supplier A</strong></td>
+                        <td>€196.00</td>
+                        <td>3.5%</td>
+                        <td>€203.11</td>
+                        <td>46</td>
+                        <td>€254,016</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Supplier B</strong></td>
+                        <td>€210.00</td>
+                        <td>1.1%</td>
+                        <td>€212.34</td>
+                        <td>14</td>
+                        <td>€265,440</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Supplier C</strong></td>
+                        <td>€228.00</td>
+                        <td>0.4%</td>
+                        <td>€228.92</td>
+                        <td>6</td>
+                        <td>€286,368</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h4>
+            <span class="lang-en">2. Interactive Break-Even & COPQ Simulator</span>
+            <span class="lang-tr">2. İnteraktif Başa Baş & Kalitesizlik Maliyeti (COPQ) Simülatörü</span>
+        </h4>
+        <p>
+            <span class="lang-en">
+                Even after scrap, Supplier A looks €11,424 cheaper than Supplier B—until you factor in the <strong>Cost of Poor Quality (COPQ)</strong> per defective part (line stoppages, sorting, rework). Drag the sliders below to see where the break-even threshold (<strong>€357/defect</strong>) flips the optimal supplier:
+            </span>
+            <span class="lang-tr">
+                Fire düşülse bile Supplier A, Supplier B'den €11.424 daha ucuz görünür—ta ki hatalı parça başına <strong>Kalitesizlik Maliyetini (COPQ)</strong> (hat duruşu, ayıklama, yeniden işleme) hesaba katana kadar. Aşağıdaki kaydırma çubuklarını oynatarak başa baş eşiğinin (<strong>€357/hata</strong>) kazanan tedarikçiyi nasıl değiştirdiğini test edebilirsin:
+            </span>
+        </p>
+
+        <!-- INTERAKTİF GRAFİK & SİMÜLATÖR -->
+        <div class="sp-sim-box">
+            <div class="sp-sim-header">
+                <span>[ S P _ C O P Q _ S I M U L A T O R ]</span>
+                <span>Break-Even (A vs B): <strong>€357 / defect</strong></span>
+            </div>
+
+            <div class="sp-sim-controls">
+                <div class="sp-control-group">
+                    <label for="copqSlider">
+                        <span class="lang-en">Cost per Defect (COPQ):</span>
+                        <span class="lang-tr">Hatalı Parça Maliyeti (COPQ):</span>
+                        <strong>€<span id="copqVal">400</span></strong>
+                    </label>
+                    <input type="range" id="copqSlider" min="0" max="1000" step="10" value="400">
+                </div>
+                <div class="sp-control-group">
+                    <label for="qtySlider">
+                        <span class="lang-en">Required Good Units:</span>
+                        <span class="lang-tr">Gerekli Sağlam Adet:</span>
+                        <strong><span id="qtyVal">1250</span></strong>
+                    </label>
+                    <input type="range" id="qtySlider" min="500" max="5000" step="250" value="1250">
+                </div>
+            </div>
+
+            <div class="sp-legend">
+                <span><i class="sp-dot" style="background:#38bdf8;"></i><span class="lang-en">Material Spend</span><span class="lang-tr">Malzeme Maliyeti</span></span>
+                <span><i class="sp-dot" style="background:#f43f5e;"></i><span class="lang-en">Quality Failure Cost (COPQ)</span><span class="lang-tr">Kalitesizlik Maliyeti (COPQ)</span></span>
+            </div>
+
+            <div class="sp-chart" id="spCopqChart"></div>
+
+            <div class="sp-verdict" id="spCopqVerdict"></div>
+        </div>
+
+        <h4>
+            <span class="lang-en">3. Why Fixed Inspection Penalties Flip Low-Cost Parts</span>
+            <span class="lang-tr">3. Sabit Giriş Kontrol Cezaları Ucuz Parçalarda Sıralamayı Nasıl Tersine Çevirir?</span>
+        </h4>
+        <p>
+            <span class="lang-en">
+                In TCO models, OEMs often apply a fixed incoming inspection penalty (e.g., <strong>+€2.50/unit</strong>) whenever a supplier's defect rate exceeds 3.0%. On a €200 housing, +€2.50 barely shifts the ranking. On a <strong>€3.80 cable harness</strong>, however, that same +€2.50 pushes real TCO to <strong>€6.30</strong>—instantly turning the "cheapest" vendor into the most expensive option on the shortlist.
+            </span>
+            <span class="lang-tr">
+                Toplam Sahip Olma Maliyeti (TCO) modellerinde üreticiler, hata oranı %3,0'ı aşan tedarikçilere genellikle sabit bir giriş kontrol cezası (örneğin <strong>+€2,50/adet</strong>) uygular. €200'luk bir gövdede +€2,50 sıralamayı pek değiştirmez. Ancak <strong>€3,80'luk bir kablo demetinde</strong> aynı +€2,50 cezası gerçek TCO'yu <strong>€6,30</strong>'a fırlatarak kağıt üzerindeki en ucuz tedarikçiyi anında en pahalı seçeneğe dönüştürür.
+            </span>
+        </p>
+    </div>
+
+    <!-- NOT: Aşağıdaki onclick fonksiyon adını Article #1'deki butonunla aynı yap -->
+    <button class="read-more-btn" onclick="toggleArticle('article2', this)">
+        <span class="lang-en">Continue reading...</span>
+        <span class="lang-tr">Devamını Oku...</span>
+    </button>
+</div>
             
             <div class="article-node">
                 <div class="article-meta">
@@ -554,7 +819,78 @@
             resizeCanvas();
             initParticles();
             animate();
-        }, 100); // Kutu render edildikten sonra başlat
+        }, 100);
+        // Article #2 - İnteraktif COPQ & Tedarikçi Karşılaştırma Simülatörü
+(function initCopqSimulator() {
+    const copqSlider = document.getElementById('copqSlider');
+    const qtySlider = document.getElementById('qtySlider');
+    const copqVal = document.getElementById('copqVal');
+    const qtyVal = document.getElementById('qtyVal');
+    const chartEl = document.getElementById('spCopqChart');
+    const verdictEl = document.getElementById('spCopqVerdict');
+
+    if (!copqSlider || !qtySlider) return;
+
+    const suppliers = [
+        { name: 'Supplier A (3.5% defect)', price: 196, defect: 0.035 },
+        { name: 'Supplier B (1.1% defect)', price: 210, defect: 0.011 },
+        { name: 'Supplier C (0.4% defect)', price: 228, defect: 0.004 }
+    ];
+
+    function updateSim() {
+        const copq = Number(copqSlider.value);
+        const goodQty = Number(qtySlider.value);
+        copqVal.textContent = copq;
+        qtyVal.textContent = goodQty;
+
+        const results = suppliers.map(s => {
+            const orderQty = Math.ceil(goodQty / (1 - s.defect));
+            const defects = orderQty - goodQty;
+            const matSpend = orderQty * s.price;
+            const copqSpend = defects * copq;
+            const total = matSpend + copqSpend;
+            return { ...s, orderQty, defects, matSpend, copqSpend, total };
+        });
+
+        const maxTotal = Math.max(...results.map(r => r.total));
+        const winner = results.reduce((min, r) => r.total < min.total ? r : min, results[0]);
+
+        chartEl.innerHTML = results.map(r => {
+            const matPct = (r.matSpend / maxTotal) * 100;
+            const copqPct = (r.copqSpend / maxTotal) * 100;
+            const isWinner = r.name === winner.name;
+
+            return `
+                <div class="sp-bar-row">
+                    <div class="sp-bar-meta">
+                        <span>${r.name} ${isWinner ? '<span class="sp-winner-tag">★ OPTIMAL</span>' : ''}</span>
+                        <span>€${r.total.toLocaleString('en-US')} <small style="opacity:0.65;">(${r.defects} defects)</small></span>
+                    </div>
+                    <div class="sp-bar-track">
+                        <div class="sp-bar-mat" style="width:${matPct}%" title="Material: €${r.matSpend.toLocaleString('en-US')}"></div>
+                        <div class="sp-bar-copq" style="width:${copqPct}%" title="COPQ: €${r.copqSpend.toLocaleString('en-US')}"></div>
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+        const runnerUp = results.filter(r => r.name !== winner.name).sort((a, b) => a.total - b.total)[0];
+        const savings = runnerUp.total - winner.total;
+
+        verdictEl.innerHTML = `
+            <span class="lang-en">
+                <strong>Decision:</strong> At €${copq}/defect for ${goodQty} good units, <strong>${winner.name.split(' (')[0]}</strong> is mathematically optimal—saving <strong>€${savings.toLocaleString('en-US')}</strong> over ${runnerUp.name.split(' (')[0]}.
+            </span>
+            <span class="lang-tr">
+                <strong>Karar:</strong> ${goodQty} sağlam parça ve hata başı €${copq} COPQ senaryosunda <strong>${winner.name.split(' (')[0]}</strong> matematiksel olarak en kârlı seçenektir (${runnerUp.name.split(' (')[0]}'ye göre <strong>€${savings.toLocaleString('en-US')}</strong> tasarruf).
+            </span>
+        `;
+    }
+
+    copqSlider.addEventListener('input', updateSim);
+    qtySlider.addEventListener('input', updateSim);
+    updateSim();
+})();
     </script>
 </body>
 </html>

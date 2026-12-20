@@ -1,1190 +1,152 @@
 <!DOCTYPE html>
-<html lang="tr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Steel Perspective | Industrial Analysis & Engineering Notes</title>
-    <style>
-        /* Gradyan ve Elegant Renk Paleti Tasarımı */
-        :root {
-            --bg-dark: #120e16;       
-            --panel-dark: #1e1924;    
-            --accent-purple: #8e44ad; 
-            --neon-pink: #e84393;     
-            --text-light: #f5f6fa;    
-            --text-muted: #b2bec3;    
-        }
-
-* {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        /* Dil Seçeneği Kontrolü */
-        body.lang-en .lang-tr { display: none !important; }
-        body.lang-tr .lang-en { display: none !important; }
-
-        body {
-            background-color: var(--bg-dark);
-            color: var(--text-light);
-            line-height: 1.6;
-            overflow-x: hidden;
-            transition: background-color 0.3s;
-        }
-
-        .wave-bg {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 600px;
-            background: radial-gradient(circle at 80% 20%, rgba(232, 67, 147, 0.15) 0%, transparent 50%),
-                        radial-gradient(circle at 20% 80%, rgba(142, 68, 173, 0.2) 0%, transparent 60%);
-            z-index: -1;
-        }
-
-        /* Navigasyon Barı */
-        header {
-            background: rgba(30, 25, 36, 0.85);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(142, 68, 173, 0.3);
-            padding: 1.2rem 2rem;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        .navbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .logo {
-            font-size: 1.6rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            background: linear-gradient(45deg, #ffffff, var(--neon-pink));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .nav-links {
-            list-style: none;
-            display: flex;
-            gap: 30px;
-            align-items: center;
-        }
-
-        .nav-links a {
-            color: var(--text-muted);
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.95rem;
-            text-transform: uppercase;
-            transition: all 0.3s;
-            cursor: pointer;
-            padding: 0.5rem 0.2rem;
-        }
-
-        .nav-links a:hover, .nav-links a.active {
-            color: var(--text-light);
-            border-bottom: 2px solid var(--neon-pink);
-        }
-
-        .lang-switch-btn {
-            background: rgba(255,255,255,0.05);
-            border: 1px solid rgba(232, 67, 147, 0.5);
-            color: var(--text-light);
-            padding: 4px 10px;
-            border-radius: 4px;
-            cursor: pointer;
-            font-weight: bold;
-            font-size: 0.85rem;
-            transition: 0.3s;
-        }
-        .lang-switch-btn:hover { background: rgba(232, 67, 147, 0.2); }
-
-        /* Kahraman (Hero) Bölümü */
-        .hero {
-            max-width: 1200px;
-            margin: 4rem auto;
-            padding: 0 2rem;
-            display: grid;
-            grid-template-columns: 1.2fr 0.8fr;
-            gap: 40px;
-            align-items: center;
-        }
-
-        .hero-text h1 {
-            font-size: 2.8rem;
-            line-height: 1.2;
-            margin-bottom: 1.5rem;
-            font-weight: 800;
-        }
-
-        .hero-text h1 span {
-            background: linear-gradient(135deg, var(--accent-purple), var(--neon-pink));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .hero-text p {
-            color: var(--text-muted);
-            font-size: 1.05rem;
-            margin-bottom: 2rem;
-            text-align: justify;
-        }
-
-        .btn-join {
-            background: linear-gradient(90deg, var(--neon-pink), var(--accent-purple));
-            color: white;
-            padding: 0.8rem 2rem;
-            border: none;
-            border-radius: 50px;
-            font-weight: 700;
-            text-transform: uppercase;
-            cursor: pointer;
-            box-shadow: 0 4px 15px rgba(232, 67, 147, 0.4);
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-        .btn-join:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(232, 67, 147, 0.6); }
-
-        /* İnteraktif Sayfa Panelleri (Tabs) */
-        .page-content {
-            display: none; 
-            max-width: 1200px;
-            margin: 0 auto 4rem auto;
-            padding: 0 2rem;
-            animation: fadeIn 0.5s ease-in-out forwards;
-        }
-        .page-content.active-page { display: block; }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .glass-panel {
-            background: var(--panel-dark);
-            border: 1px solid rgba(142, 68, 173, 0.2);
-            border-radius: 12px;
-            padding: 2.5rem;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-        }
-
-        .section-title {
-            font-size: 2rem;
-            margin-bottom: 1.5rem;
-            border-left: 4px solid var(--neon-pink);
-            padding-left: 15px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        /* Makale İçerik Stilleri ve Devamını Oku Mantığı */
-        .article-node {
-            background: rgba(255, 255, 255, 0.02);
-            border-left: 3px solid var(--accent-purple);
-            padding: 1.5rem;
-            margin-bottom: 1.5rem;
-            border-radius: 0 8px 8px 0;
-            transition: all 0.3s;
-        }
-
-        .article-meta {
-            font-size: 0.85rem;
-            color: var(--neon-pink);
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-            text-transform: uppercase;
-        }
-
-        .article-node h2 { margin-top: 1.5rem; margin-bottom: 0.5rem; font-size: 1.3rem; color: #fff; }
-        .article-node h3 { margin-top: 1rem; margin-bottom: 0.3rem; font-size: 1.1rem; color: var(--text-light); }
-        .article-node ul { margin-left: 1.5rem; margin-bottom: 1rem; color: var(--text-muted); }
-        .article-node p { margin-bottom: 1rem; color: var(--text-muted); text-align: justify; }
-
-        .article-body {
-            position: relative;
-            overflow: hidden;
-            max-height: 12000px; /* Açık haldeki max boyut */
-            transition: max-height 0.6s ease;
-        }
-
-        .article-body.collapsed {
-            max-height: 180px; /* Gizli haldeki boyut */
-        }
-
-        .article-body.collapsed::after {
-            content: "";
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            height: 90px;
-            background: linear-gradient(to bottom, transparent, rgba(30, 25, 36, 1));
-        }
-
-        .read-more-btn {
-            background: transparent;
-            border: none;
-            color: var(--neon-pink);
-            font-weight: 700;
-            cursor: pointer;
-            margin-top: 10px;
-            font-size: 0.95rem;
-            text-transform: uppercase;
-        }
-        .read-more-btn:hover { text-decoration: underline; }
-
-        footer {
-            background: #0b080e;
-            text-align: center;
-            padding: 2rem;
-            border-top: 1px solid rgba(142, 68, 173, 0.2);
-            color: var(--text-muted);
-            font-size: 0.9rem;
-        }
-
-        /* Dinamik Ağ Haritası (Canvas Container) */
-        .side-graphic {
-            background: linear-gradient(135deg, rgba(30, 25, 36, 0.6), rgba(142, 68, 173, 0.1));
-            border: 1px solid rgba(232, 67, 147, 0.2);
-            height: 350px;
-            border-radius: 20px;
-            position: relative;
-            overflow: hidden;
-        }
-        
-        #networkCanvas {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-        }
-
-        .graphic-label {
-            position: absolute;
-            bottom: 20px;
-            width: 100%;
-            text-align: center;
-            font-weight: 600;
-            color: var(--text-muted);
-            letter-spacing: 2px;
-            pointer-events: none;
-        }
-
-        @media (max-width: 768px) {
-            .hero { grid-template-columns: 1fr; text-align: center; margin: 2rem auto; }
-            .side-graphic { display: none; }
-            .nav-links { gap: 15px; }
-            .hero-text h1 { font-size: 2.2rem; }
-        }
-        /* Article #2 - Interaktif COPQ Simülatörü & Tablo */
-.sp-table-wrap {
-    overflow-x: auto;
-    margin: 18px 0;
-}
-.sp-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.9rem;
-    font-family: monospace;
-}
-.sp-table th, .sp-table td {
-    padding: 10px 12px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-    text-align: left;
-}
-.sp-table th {
-    opacity: 0.75;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    font-size: 0.78rem;
-}
-.sp-sim-box {
-    margin: 24px 0;
-    padding: 20px;
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    border-radius: 8px;
-    background: rgba(255, 255, 255, 0.03);
-}
-.sp-sim-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 16px;
-    font-family: monospace;
-    font-size: 0.85rem;
-    letter-spacing: 0.05em;
-    opacity: 0.9;
-}
-.sp-sim-controls {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 16px;
-    margin-bottom: 20px;
-}
-.sp-control-group label {
-    display: flex;
-    justify-content: space-between;
-    font-size: 0.85rem;
-    margin-bottom: 6px;
-}
-.sp-control-group input[type="range"] {
-    width: 100%;
-    accent-color: #38bdf8;
-    cursor: pointer;
-}
-.sp-chart {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    margin-bottom: 18px;
-}
-.sp-bar-row {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-}
-.sp-bar-meta {
-    display: flex;
-    justify-content: space-between;
-    font-size: 0.85rem;
-    font-family: monospace;
-}
-.sp-bar-track {
-    width: 100%;
-    height: 22px;
-    background: rgba(255, 255, 255, 0.07);
-    border-radius: 4px;
-    overflow: hidden;
-    display: flex;
-}
-.sp-bar-mat {
-    background: #38bdf8;
-    height: 100%;
-    transition: width 0.25s ease;
-}
-.sp-bar-copq {
-    background: #f43f5e;
-    height: 100%;
-    transition: width 0.25s ease;
-}
-.sp-legend {
-    display: flex;
-    gap: 16px;
-    font-size: 0.78rem;
-    opacity: 0.8;
-    margin-bottom: 14px;
-    font-family: monospace;
-}
-.sp-dot {
-    display: inline-block;
-    width: 10px;
-    height: 10px;
-    border-radius: 2px;
-    margin-right: 6px;
-}
-.sp-verdict {
-    padding: 12px 14px;
-    border-left: 3px solid #38bdf8;
-    background: rgba(56, 189, 248, 0.08);
-    font-size: 0.9rem;
-    line-height: 1.5;
-}
-.sp-winner-tag {
-    color: #4ade80;
-    font-weight: 700;
-}
-/* Article #3 - OEE & Gizli Kapasite Simülatörü Ek Stilleri */
-.sp-kpi-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-    gap: 10px;
-    margin-bottom: 18px;
-}
-.sp-kpi-card {
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 6px;
-    padding: 10px 12px;
-    text-align: center;
-    font-family: monospace;
-}
-.sp-kpi-card.highlight {
-    border-color: var(--neon-pink);
-    background: rgba(232, 67, 147, 0.1);
-}
-.sp-kpi-label {
-    display: block;
-    font-size: 0.72rem;
-    opacity: 0.75;
-    text-transform: uppercase;
-    margin-bottom: 4px;
-}
-.sp-kpi-value {
-    font-size: 1.15rem;
-    font-weight: 700;
-    color: var(--text-light);
-}
-.sp-cap-track-wrap {
-    position: relative;
-    margin: 14px 0 22px 0;
-}
-.sp-target-line {
-    position: absolute;
-    top: -6px;
-    bottom: -6px;
-    width: 2px;
-    background: #facc15;
-    z-index: 2;
-}
-.sp-target-label {
-    position: absolute;
-    top: -22px;
-    transform: translateX(-50%);
-    font-size: 0.72rem;
-    font-family: monospace;
-    color: #facc15;
-    white-space: nowrap;
-}
-    </style>
-</head>
-<body class="lang-en"> <div class="wave-bg"></div>
-
-    <header>
-        <nav class="navbar">
-            <div class="logo">Steel Perspective</div>
-            <ul class="nav-links">
-                <li><a onclick="switchPage('home')" id="nav-home" class="active">
-                    <span class="lang-en">Home</span><span class="lang-tr">Anasayfa</span>
-                </a></li>
-                <li><a onclick="switchPage('yazilar')" id="nav-yazilar">
-                    <span class="lang-en">Articles</span><span class="lang-tr">Yazılarım</span>
-                </a></li>
-                <li><a onclick="switchPage('hakkinda')" id="nav-hakkinda">
-                    <span class="lang-en">About</span><span class="lang-tr">Hakkımda</span>
-                </a></li>
-                <li>
-                    <button class="lang-switch-btn" onclick="toggleLanguage()">
-                        <span class="lang-en">TR</span><span class="lang-tr">EN</span>
-                    </button>
-                </li>
-            </ul>
-        </nav>
-    </header>
-
-    <main id="page-home" class="page-content active-page">
-        <section class="hero">
-            <div class="hero-text">
-                <h1>
-                    <span class="lang-en"><span>Next-Gen</span> Strategies in Machining & Supply Chain Mechanics</span>
-                    <span class="lang-tr">Talaşlı İmalatta <span>Yeni Nesil</span> Stratejiler ve Tedarik Zinciri Mekaniği</span>
-                </h1>
-                <p>
-                    <span class="lang-en">I believe the unseen side of production systems is like the underwater portion of an iceberg. Behind every visible part lies a complex structure where engineering, planning, logistics, optimization, and crisis management work together. On this platform, I share my research, analysis, and personal insights on CNC technologies, machining systems, and supply chain processes. Feel free to contact me via LinkedIn to add different perspectives or share your evaluations!</span>
-                    <span class="lang-tr">Üretim sistemlerinin görünmeyen tarafının, suyun altındaki bir buz dağı gibi olduğunu düşünüyorum. Görünen her parçanın arkasında; mühendislik, planlama, lojistik, optimizasyon ve kriz yönetiminin birlikte çalıştığı karmaşık bir yapı var. Bu platformda CNC teknolojileri, talaşlı üretim sistemleri ve tedarik zinciri süreçleri üzerine yaptığım araştırmaları, analizleri ve kişisel yorumlarımı paylaşıyorum. Farklı bakış açıları eklemek ya da değerlendirmelerinizi aktarmak isterseniz LinkedIn üzerinden iletişime geçebilirsiniz!</span>
-                </p>
-                <button class="btn-join" onclick="switchPage('yazilar')">
-                    <span class="lang-en">Explore Articles</span>
-                    <span class="lang-tr">Yazıları İncele</span>
-                </button>
-            </div>
-            <div class="side-graphic">
-                <canvas id="networkCanvas"></canvas>
-                <div class="graphic-label"> L O G I S T I C S </div>
-            </div>
-        </section>
-    </main>
-
-    <div id="page-yazilar" class="page-content">
-        <div class="glass-panel">
-            <h2 class="section-title">
-                <span class="lang-en">Monthly Articles & Insights</span>
-                <span class="lang-tr">Aylık Makaleler & İncelemeler</span>
-            </h2>
-
-            <div class="article-node">
-    <div class="article-meta">
-        <span class="lang-en">September 2026 | Article #3</span>
-        <span class="lang-tr">Eylül 2026 | Makale #3</span>
-    </div>
-
-    <h3 class="article-title">
-        <span class="lang-en">The "Buy a New Machine" Illusion: Uncovering Hidden Capacity via OEE & SMED</span>
-        <span class="lang-tr">"Yeni Tezgah Alalım" Yanılsaması: OEE ve SMED ile Gizli Kapasite Analizi</span>
-    </h3>
-
-    <div class="article-body collapsed" id="article3">
-        <p>
-            <span class="lang-en">
-                When a critical machining supplier falls behind schedule, the fastest reflex is almost always the same: <em>"Our CNC machines are at 100% capacity—we need to invest in a new machine."</em> Before approving a six-figure CAPEX investment, an industrialization engineer must ask a sharper question: <strong>Is capacity truly maxed out, or is it being silently consumed by inefficiency?</strong>
-            </span>
-            <span class="lang-tr">
-                Kritik bir talaşlı imalat tedarikçisi teslimatlarda gecikmeye başladığında ilk refleks neredeyse her zaman aynıdır: <em>"CNC tezgahlarımız %100 dolu, yeni tezgah almamız lazım."</em> Yüksek bütçeli bir makine yatırımını (CAPEX) onaylamadan önce bir endüstriyelleştirme mühendisinin sorması gereken asıl soru şudur: <strong>Gerçekten kapasite mi yetersiz, yoksa mevcut kapasite verimsizliklerle mi tüketiliyor?</strong>
-            </span>
-        </p>
-
-        <h4>
-            <span class="lang-en">1. Four Shop-Floor Checks Before Approving CAPEX</span>
-            <span class="lang-tr">1. Yeni Makine Yatırımından Önce Sahada Bakılacak 4 Kritik Nokta</span>
-        </h4>
-        <ul>
-            <li>
-                <span class="lang-en"><strong>Setup & Changeover Times (SMED):</strong> Is the spindle actually cutting metal, or are clamping, zeroing, and tool changes eating up hours of the shift? Converting internal setup steps to external preparation (SMED) unlocks immediate runtime.</span>
-                <span class="lang-tr"><strong>Tezgah Bağlama ve Hazırlık Süreleri (SMED):</strong> Tezgah gerçekten talaş mı kaldırıyor, yoksa parça bağlama, sıfırlama ve takım değiştirme süreleri vardiyanın saatlerini mi yiyor? Dış hazırlık (SMED) ve hızlı bağlama fikstürleri anında çalışma süresi kazandırır.</span>
-            </li>
-            <li>
-                <span class="lang-en"><strong>CAM Strategy & Cutting Parameters:</strong> Unoptimized G-codes, excessive air-cutting (rapid travel waste), and conservative feed overrides silently inflate cycle times by 15–25% without anyone noticing.</span>
-                <span class="lang-tr"><strong>CAM Programı ve Kesme Parametreleri:</strong> Optimize edilmemiş G-kodları, gereksiz boşta gezinme (air-cutting) süreleri ve operatör tarafından kısılan ilerleme hızları (feed override) çevrim süresini fark edilmeden %15–25 şişirir.</span>
-            </li>
-            <li>
-                <span class="lang-en"><strong>Unplanned Downtime & Tooling Losses:</strong> Broken inserts, missing tools, and reactive maintenance stop the machine in the middle of production runs—destroying Availability.</span>
-                <span class="lang-tr"><strong>Plansız Duruşlar ve Takım Kayıpları:</strong> Kesici uç kırılmaları, takım bekleme süreleri ve plansız arızalar makineyi üretimin ortasında durdurarak Kullanılabilirliği (Availability) düşürür.</span>
-            </li>
-            <li>
-                <span class="lang-en"><strong>Scrap & Rework:</strong> Producing out-of-tolerance parts forces the shop to machine the same component twice. In that case, demand isn't consuming your capacity—poor quality is.</span>
-                <span class="lang-tr"><strong>Hurda ve Yeniden İşleme (Scrap & Rework):</strong> Ölçü kaçıklığı yüzünden aynı parçayı ikinci kez işlemek zorunda kalıyorsanız, kapasitenizi yiyen şey müşteri talebi değil kalitesizliktir.</span>
-            </li>
-        </ul>
-
-        <h4>
-            <span class="lang-en">2. The OEE Formula: Turning Gut Feeling into Numbers</span>
-            <span class="lang-tr">2. OEE Formülü: Saha Gözlemini Sayıya Çevirmek</span>
-        </h4>
-        <p>
-            <span class="lang-en">
-                <strong>Overall Equipment Effectiveness (OEE)</strong> combines these losses into a single metric: <code>OEE = Availability × Performance × Quality</code>. A machine that looks "100% busy" on the shop floor often operates at only <strong>50–60% OEE</strong>—meaning nearly half of its theoretical output is lost before parts ever leave the spindle.
-            </span>
-            <span class="lang-tr">
-                <strong>Toplam Ekipman Etkinliği (OEE)</strong>, bu kayıpları tek bir metrikte birleştirir: <code>OEE = Kullanılabilirlik × Performans × Kalite</code>. Sahada "%100 dolu" görünen bir tezgah çoğu zaman yalnızca <strong>%50–60 OEE</strong> ile çalışır; yani teorik üretim gücünün neredeyse yarısı daha parça tezgahtan inmeden kaybolur.
-            </span>
-        </p>
-
-        <h4>
-            <span class="lang-en">3. Interactive OEE & Hidden Capacity Simulator</span>
-            <span class="lang-tr">3. İnteraktif OEE & Gizli Kapasite Simülatörü</span>
-        </h4>
-        <p>
-            <span class="lang-en">
-                <strong>Scenario:</strong> An 8-hour shift (480 min) with a 1.5-min ideal cycle time (max 320 parts/shift). Customer demand is <strong>220 good parts/shift</strong>, but the supplier currently produces only <strong>180</strong>. Adjust the levers below to see if you can hit 220 parts <em>without</em> buying a new CNC machine:
-            </span>
-            <span class="lang-tr">
-                <strong>Senaryo:</strong> 8 saatlik (480 dk) vardiya ve 1,5 dk ideal çevrim süresi (teorik tavan 320 parça/vardiya). Müşteri talebi <strong>220 sağlam parça/vardiya</strong>, ancak tedarikçi şu an sadece <strong>180 parça</strong> çıkarabiliyor. Yeni tezgah almadan 220 hedefini yakalamak için aşağıdaki parametreleri optimize et:
-            </span>
-        </p>
-
-        <!-- İNTERAKTİF OEE & KAPASİTE SİMÜLATÖRÜ -->
-        <div class="sp-sim-box">
-            <div class="sp-sim-header">
-                <span> OEE & Capacity Simulator </span>
-                <span>Target Demand: <strong>220 parts / shift</strong></span>
-            </div>
-
-            <div class="sp-sim-controls">
-                <div class="sp-control-group">
-                    <label for="oeeDowntimeSlider">
-                        <span class="lang-en">Setup & Downtime (SMED):</span>
-                        <span class="lang-tr">Setup & Duruş Süresi (SMED):</span>
-                        <strong><span id="oeeDowntimeVal">120</span> min</strong>
-                    </label>
-                    <input type="range" id="oeeDowntimeSlider" min="20" max="180" step="5" value="120">
-                </div>
-                <div class="sp-control-group">
-                    <label for="oeePerfSlider">
-                        <span class="lang-en">CAM / Feed Efficiency:</span>
-                        <span class="lang-tr">CAM / İlerleme Verimi:</span>
-                        <strong><span id="oeePerfVal">80</span>%</strong>
-                    </label>
-                    <input type="range" id="oeePerfSlider" min="60" max="100" step="2" value="80">
-                </div>
-                <div class="sp-control-group">
-                    <label for="oeeScrapSlider">
-                        <span class="lang-en">Scrap & Rework Rate:</span>
-                        <span class="lang-tr">Hurda & Rework Oranı:</span>
-                        <strong><span id="oeeScrapVal">6.0</span>%</strong>
-                    </label>
-                    <input type="range" id="oeeScrapSlider" min="0" max="15" step="0.5" value="6">
-                </div>
-            </div>
-
-            <div class="sp-kpi-grid" id="oeeKpiGrid"></div>
-
-            <div class="sp-bar-meta" style="margin-bottom: 6px;">
-                <span>
-                    <span class="lang-en">Good Output vs. Target (Max 320)</span>
-                    <span class="lang-tr">Sağlam Üretim vs. Hedef (Max 320)</span>
-                </span>
-                <span id="oeeOutputText"></span>
-            </div>
-
-            <div class="sp-cap-track-wrap">
-                <div class="sp-target-line" style="left: 68.75%;">
-                    <span class="sp-target-label">TARGET: 220</span>
-                </div>
-                <div class="sp-bar-track" style="height: 26px;">
-                    <div id="oeeCapBar" style="height:100%; transition: width 0.25s ease, background 0.25s ease;"></div>
-                </div>
-            </div>
-
-            <div class="sp-verdict" id="oeeVerdict"></div>
-        </div>
-
-        <h4>
-            <span class="lang-en">Key Takeaway</span>
-            <span class="lang-tr">Özet Çıkarım</span>
-        </h4>
-        <p>
-            <span class="lang-en">
-                Buying a new machine while running at 56% OEE doesn't solve inefficiency—it just duplicates it at a higher fixed cost. Optimize setup (SMED), CAM cycle time, and first-pass yield first; approve CAPEX only when an already-lean line still cannot meet demand.
-            </span>
-            <span class="lang-tr">
-                %56 OEE ile çalışan bir hatta yeni tezgah almak verimsizliği çözmez; sadece daha yüksek sabit maliyetle kopyalar. Önce setup (SMED), CAM çevrim süresi ve ilk seferde doğru üretim oranını iyileştir; yeni makine yatırımını ancak yalınlaştırılmış bir hat hâlâ talebe yetişemiyorsa onayla.
-            </span>
-        </p>
-    </div>
-
-    <button class="read-more-btn" onclick="toggleArticle('article3', this)">
-        <span class="lang-en">Continue reading...</span>
-        <span class="lang-tr">Devamını Oku...</span>
-    </button>
-</div>
-
-            <div class="article-node">
-    <div class="article-meta">
-        <span class="lang-en">July 2026 | Article #2</span>
-        <span class="lang-tr">Temmuz 2026 | Makale #2</span>
-    </div>
-
-    <h3 class="article-title">
-        <span class="lang-en">The Illusion of the Lowest Unit Price: Price vs. Defect Rate</span>
-        <span class="lang-tr">En Düşük Birim Fiyat Yanılsaması: Fiyat ve Hata Oranı Karşılaştırması</span>
-    </h3>
-
-    <div class="article-body collapsed" id="article2">
-        <p>
-            <span class="lang-en">
-                In manufacturing procurement, selecting a supplier based solely on the lowest quoted unit price is one of the most expensive mistakes an engineering team can make. A lower tag price frequently hides a higher defect rate, quietly inflating scrap, incoming inspection labor, and line stoppages.
-            </span>
-            <span class="lang-tr">
-                Üretim satın almasında yalnızca en düşük birim fiyata göre tedarikçi seçmek, bir mühendislik ekibinin yapabileceği en pahalı hatalardan biridir. Düşük etiket fiyatı çoğu zaman yüksek bir hata oranını gizler; bu da fire, giriş kalite kontrol işçiliği ve hat duruşlarını sessizce şişirir.
-            </span>
-        </p>
-
-        <h4>
-            <span class="lang-en">1. Effective Cost per Good Part (Yield-Adjusted)</span>
-            <span class="lang-tr">1. Sağlam Parça Başına Efektif Maliyet (Verim Düzeltmeli)</span>
-        </h4>
-        <p>
-            <span class="lang-en">
-                When defective units are scrapped, total spend is absorbed solely by the good parts reaching assembly: <code>Effective Cost = Unit Price / (1 - p)</code>. For a 1,250 good-unit requirement:
-            </span>
-            <span class="lang-tr">
-                Hatalı parçalar hurdaya ayrıldığında toplam harcama yalnızca montaja ulaşan sağlam parçaların sırtına biner: <code>Efektif Maliyet = Birim Fiyat / (1 - p)</code>. 1.250 sağlam parça ihtiyacı için tablo şu şekilde oluşur:
-            </span>
-        </p>
-
-        <div class="sp-table-wrap">
-            <table class="sp-table">
-                <thead>
-                    <tr>
-                        <th><span class="lang-en">Supplier</span><span class="lang-tr">Tedarikçi</span></th>
-                        <th><span class="lang-en">Unit Price</span><span class="lang-tr">Birim Fiyat</span></th>
-                        <th><span class="lang-en">Defect (p)</span><span class="lang-tr">Hata (p)</span></th>
-                        <th><span class="lang-en">Effective Cost</span><span class="lang-tr">Efektif Fiyat</span></th>
-                        <th><span class="lang-en">Defects</span><span class="lang-tr">Fire (Adet)</span></th>
-                        <th><span class="lang-en">Material Spend</span><span class="lang-tr">Malzeme Tutarı</span></th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><strong>Supplier A</strong></td>
-                        <td>€196.00</td>
-                        <td>3.5%</td>
-                        <td>€203.11</td>
-                        <td>46</td>
-                        <td>€254,016</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Supplier B</strong></td>
-                        <td>€210.00</td>
-                        <td>1.1%</td>
-                        <td>€212.34</td>
-                        <td>14</td>
-                        <td>€265,440</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Supplier C</strong></td>
-                        <td>€228.00</td>
-                        <td>0.4%</td>
-                        <td>€228.92</td>
-                        <td>6</td>
-                        <td>€286,368</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-
-        <h4>
-            <span class="lang-en">2. Interactive Break-Even & COPQ Simulator</span>
-            <span class="lang-tr">2. İnteraktif Başa Baş & Kalitesizlik Maliyeti (COPQ) Simülatörü</span>
-        </h4>
-        <p>
-            <span class="lang-en">
-                Even after scrap, Supplier A looks €11,424 cheaper than Supplier B—until you factor in the <strong>Cost of Poor Quality (COPQ)</strong> per defective part (line stoppages, sorting, rework). Drag the sliders below to see where the break-even threshold (<strong>€357/defect</strong>) flips the optimal supplier:
-            </span>
-            <span class="lang-tr">
-                Fire düşülse bile Supplier A, Supplier B'den €11.424 daha ucuz görünür—ta ki hatalı parça başına <strong>Kalitesizlik Maliyetini (COPQ)</strong> (hat duruşu, ayıklama, yeniden işleme) hesaba katana kadar. Aşağıdaki kaydırma çubuklarını oynatarak başa baş eşiğinin (<strong>€357/hata</strong>) kazanan tedarikçiyi nasıl değiştirdiğini test edebilirsin:
-            </span>
-        </p>
-
-        <!-- INTERAKTİF GRAFİK & SİMÜLATÖR -->
-        <div class="sp-sim-box">
-            <div class="sp-sim-header">
-                <span> SP&COPQ Simulator </span>
-                <span>Break-Even (A vs B): <strong>€357 / defect</strong></span>
-            </div>
-
-            <div class="sp-sim-controls">
-                <div class="sp-control-group">
-                    <label for="copqSlider">
-                        <span class="lang-en">Cost per Defect (COPQ):</span>
-                        <span class="lang-tr">Hatalı Parça Maliyeti (COPQ):</span>
-                        <strong>€<span id="copqVal">400</span></strong>
-                    </label>
-                    <input type="range" id="copqSlider" min="0" max="1000" step="10" value="400">
-                </div>
-                <div class="sp-control-group">
-                    <label for="qtySlider">
-                        <span class="lang-en">Required Good Units:</span>
-                        <span class="lang-tr">Gerekli Sağlam Adet:</span>
-                        <strong><span id="qtyVal">1250</span></strong>
-                    </label>
-                    <input type="range" id="qtySlider" min="500" max="5000" step="250" value="1250">
-                </div>
-            </div>
-
-            <div class="sp-legend">
-                <span><i class="sp-dot" style="background:#38bdf8;"></i><span class="lang-en">Material Spend</span><span class="lang-tr">Malzeme Maliyeti</span></span>
-                <span><i class="sp-dot" style="background:#f43f5e;"></i><span class="lang-en">Quality Failure Cost (COPQ)</span><span class="lang-tr">Kalitesizlik Maliyeti (COPQ)</span></span>
-            </div>
-
-            <div class="sp-chart" id="spCopqChart"></div>
-
-            <div class="sp-verdict" id="spCopqVerdict"></div>
-        </div>
-
-        <h4>
-            <span class="lang-en">3. Why Fixed Inspection Penalties Flip Low-Cost Parts</span>
-            <span class="lang-tr">3. Sabit Giriş Kontrol Cezaları Ucuz Parçalarda Sıralamayı Nasıl Tersine Çevirir?</span>
-        </h4>
-        <p>
-            <span class="lang-en">
-                In TCO models, OEMs often apply a fixed incoming inspection penalty (e.g., <strong>+€2.50/unit</strong>) whenever a supplier's defect rate exceeds 3.0%. On a €200 housing, +€2.50 barely shifts the ranking. On a <strong>€3.80 cable harness</strong>, however, that same +€2.50 pushes real TCO to <strong>€6.30</strong>—instantly turning the "cheapest" vendor into the most expensive option on the shortlist.
-            </span>
-            <span class="lang-tr">
-                Toplam Sahip Olma Maliyeti (TCO) modellerinde üreticiler, hata oranı %3,0'ı aşan tedarikçilere genellikle sabit bir giriş kontrol cezası (örneğin <strong>+€2,50/adet</strong>) uygular. €200'luk bir gövdede +€2,50 sıralamayı pek değiştirmez. Ancak <strong>€3,80'luk bir kablo demetinde</strong> aynı +€2,50 cezası gerçek TCO'yu <strong>€6,30</strong>'a fırlatarak kağıt üzerindeki en ucuz tedarikçiyi anında en pahalı seçeneğe dönüştürür.
-            </span>
-        </p>
-    </div>
-
-    <!-- NOT: Aşağıdaki onclick fonksiyon adını Article #1'deki butonunla aynı yap -->
-    <button class="read-more-btn" onclick="toggleArticle('article2', this)">
-        <span class="lang-en">Continue reading...</span>
-        <span class="lang-tr">Devamını Oku...</span>
-    </button>
-</div>
-            
-            <div class="article-node">
-                <div class="article-meta">
-                    <span class="lang-en">May 2026 | Article #1</span>
-                    <span class="lang-tr">Mayıs 2026 | Makale #1</span>
-                </div>
-                
-                <div class="article-body collapsed" id="article1">
-                    <h2 style="color:white; margin-top:0;">How Does Tool Shortage Affect a Production Line?</h2>
-                    <p>In manufacturing systems, efficiency is often associated with advanced machinery and automation. However, in practice, one of the most critical issues that can disrupt production flow is frequently overlooked: <strong>tool shortage</strong>.</p>
-                    <p>In CNC-based and machining-intensive production environments, tool shortages can create chain reactions that affect not only a single operation but the entire production schedule.</p>
-                    
-                    <h2>What Is Tool Shortage?</h2>
-                    <p>Tool shortage refers to the unavailability of required cutting tools, fixtures, or production equipment at the right time or in sufficient quantity. This situation may arise due to:</p>
-                    <ul>
-                        <li>Incorrect inventory planning</li>
-                        <li>Miscalculated tool life</li>
-                        <li>Supplier delays</li>
-                        <li>Unexpected increases in production demand</li>
-                        <li>Operational losses or tool breakages</li>
-                    </ul>
-                    <p>Although it may seem like a simple issue, its impact on production systems can be significant.</p>
-                    
-                    <h2>Effects on the Production Line</h2>
-                    <p>The impact of tool shortage is not limited to the stoppage of a single machine. It is typically systemic and cascades through the entire production flow.</p>
-                    
-                    <h3>1. Machine Downtime</h3>
-                    <p>The most direct effect is the interruption of the affected operation. CNC machines or workstations cannot continue production without the required tool, resulting in unplanned downtime.</p>
-                    
-                    <h3>2. Decrease in OEE (Overall Equipment Effectiveness)</h3>
-                    <p>As machine availability decreases, overall equipment effectiveness declines. This is one of the most important metrics used to measure production performance.</p>
-                    
-                    <h3>3. Production Planning Disruptions</h3>
-                    <p>Production schedules are usually built on tight timelines. Any delay in one operation creates deviations that affect all subsequent processes.</p>
-                    
-                    <h3>4. Emergency Procurement and Cost Increase</h3>
-                    <p>Replacing missing tools urgently often comes at a higher cost. Express shipping, alternative suppliers, or emergency purchasing increase overall expenses.</p>
-                    
-                    <h3>5. Quality Risks</h3>
-                    <p>In some cases, production continues using alternative or incompatible tools. This can negatively affect surface quality, tolerances, and part durability.</p>
-                    
-                    <h2>Supply Chain Perspective</h2>
-                    <p>Tool shortage is not only a shop-floor issue; it is also a <strong>supply chain management problem</strong>. Key aspects include:</p>
-                    <ul>
-                        <li>Proper inventory level management</li>
-                        <li>Forecasting supplier lead times</li>
-                        <li>Demand variability analysis</li>
-                        <li>Integration of ERP/MES systems</li>
-                    </ul>
-                    <p>Especially in just-in-time production systems, even minor delays can affect the entire structure.</p>
-                    
-                    <h2>Possible Mitigation Strategies</h2>
-                    <p>Several approaches can help reduce the risk of tool shortages:</p>
-                    <ul>
-                        <li>Maintaining safety stock for critical tools</li>
-                        <li>Digitally tracking tool life</li>
-                        <li>Ensuring supplier diversification</li>
-                        <li>Improving demand forecasting systems</li>
-                        <li>Standardizing tool usage where possible</li>
-                    </ul>
-                    <p>These strategies improve not only inventory control but also production continuity.</p>
-                    
-                    <h2>Conclusion</h2>
-                    <p>Tool shortage may appear as a minor operational issue on the surface, but in reality, it represents a critical breaking point within production systems. In modern manufacturing, sustainability and efficiency are determined not only by machine capacity, but also by how effectively the unseen details are managed.</p>
-                </div>
-                
-                <button class="read-more-btn" onclick="toggleArticle('article1', this)">
-                    <span class="lang-en">Continue reading...</span>
-                    <span class="lang-tr">Devamını Oku...</span>
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <div id="page-hakkinda" class="page-content">
-        <div class="glass-panel">
-            <h2 class="section-title">
-                <span class="lang-en">About Me</span>
-                <span class="lang-tr">Hakkımda</span>
-            </h2>
-            <p style="font-size: 1.1rem; margin-bottom: 1rem;">
-                <span class="lang-en">Hello, I'm Katarina Başak. While studying Industrial Engineering, I actively work and produce within the production processes of the machining sector. Steel Perspective is a thought space focused on understanding the efficiency structure formed at the intersection of production and supply chains. My analyses on CNC production systems, machining processes, and global supply chain networks are the product of my curiosity about how these systems can operate more efficiently. The goal here is not to provide definitive answers, but to raise better questions about production systems and open up space for thought.</span>
-                <span class="lang-tr">Merhaba, ben Katarina Başak. Endüstri Mühendisliği eğitimi alırken aynı zamanda talaşlı imalat sektöründe üretim süreçlerinin içinde aktif olarak çalışıyorum ve üretiyorum. Steel Perspective, üretim ve tedarik zincirinin kesişiminde oluşan verimlilik yapısını anlamaya odaklanan bir düşünce alanıdır. CNC üretim sistemleri, talaşlı imalat süreçleri ve küresel tedarik zinciri ağları üzerine yaptığım analizler, bu sistemlerin nasıl daha verimli çalışabileceğine dair merakımın bir ürünüdür. Buradaki amaç kesin cevaplar vermek değil; üretim sistemlerine dair daha iyi sorular ortaya koymak ve düşünmeye alan açmaktır.</span>
-            </p>
-            <p style="color: var(--text-muted); text-align: justify;">
-                <span class="lang-en">If you would like to share your contributions or different perspectives, you can contact me via LinkedIn! <br> LinkedIn Profile: <a href="https://www.linkedin.com/in/kbbozoglan" target="_blank" style="color:var(--neon-pink)">www.linkedin.com/in/kbbozoglan</a></span>
-                <span class="lang-tr">Eğer katkılarınızı veya farklı bakış açılarını paylaşmak isterseniz LinkedIn üzerinden benimle iletişime geçebilirsiniz! <br> LinkedIn Hesabım: <a href="https://www.linkedin.com/in/kbbozoglan" target="_blank" style="color:var(--neon-pink)">www.linkedin.com/in/kbbozoglan</a></span>
-            </p>
-        </div>
-    </div>
-
-    <footer>
-        <p>
-            <span class="lang-en">&copy; 2026 Steel Perspective. Student Academic Work Portfolio.</span>
-            <span class="lang-tr">&copy; 2026 Steel Perspective. Öğrenci Akademik Çalışma Portfolyosu.</span>
-        </p>
-    </footer>
-
-    <script>
-        // Sayfa Geçiş Sistemi
-        function switchPage(pageName) {
-            document.querySelectorAll('.page-content').forEach(page => {
-                page.classList.remove('active-page');
-            });
-            document.querySelectorAll('.nav-links a').forEach(link => {
-                link.classList.remove('active');
-            });
-            document.getElementById('page-' + pageName).classList.add('active-page');
-            document.getElementById('nav-' + pageName).classList.add('active');
-            window.scrollTo({top: 0, behavior: 'smooth'});
-        }
-
-        // Dil Değiştirme Sistemi (Switch)
-        function toggleLanguage() {
-            const body = document.body;
-            if (body.classList.contains('lang-en')) {
-                body.classList.remove('lang-en');
-                body.classList.add('lang-tr');
-            } else {
-                body.classList.remove('lang-tr');
-                body.classList.add('lang-en');
-            }
-        }
-
-        // Makale "Devamını Oku" Genişletme Sistemi
-        function toggleArticle(articleId, btn) {
-            const article = document.getElementById(articleId);
-            if (article.classList.contains('collapsed')) {
-                article.classList.remove('collapsed');
-                btn.innerHTML = `<span class="lang-en">Show less</span><span class="lang-tr">Daha az göster</span>`;
-            } else {
-                article.classList.add('collapsed');
-                btn.innerHTML = `<span class="lang-en">Contınue readıng...</span><span class="lang-tr">Devamını Oku...</span>`;
-            }
-        }
-
-        // Dinamik Ağ (Network Node) Animasyonu - Canvas API
-        const canvas = document.getElementById('networkCanvas');
-        const ctx = canvas.getContext('2d');
-        
-        function resizeCanvas() {
-            canvas.width = canvas.parentElement.clientWidth;
-            canvas.height = canvas.parentElement.clientHeight;
-        }
-        window.addEventListener('resize', resizeCanvas);
-        
-        let particles = [];
-        const particleCount = 40; // Düğüm sayısı
-        const connectionDistance = 100; // Çizgi bağlanma mesafesi
-
-        class Particle {
-            constructor() {
-                this.x = Math.random() * canvas.width;
-                this.y = Math.random() * canvas.height;
-                this.vx = (Math.random() - 0.5) * 1;
-                this.vy = (Math.random() - 0.5) * 1;
-                this.radius = Math.random() * 2 + 1;
-            }
-            update() {
-                this.x += this.vx;
-                this.y += this.vy;
-                if(this.x < 0 || this.x > canvas.width) this.vx *= -1;
-                if(this.y < 0 || this.y > canvas.height) this.vy *= -1;
-            }
-            draw() {
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-                ctx.fillStyle = '#e84393';
-                ctx.fill();
-            }
-        }
-
-        function initParticles() {
-            particles = [];
-            for(let i=0; i<particleCount; i++){
-                particles.push(new Particle());
-            }
-        }
-
-        function animate() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            
-            for(let i=0; i<particles.length; i++) {
-                particles[i].update();
-                particles[i].draw();
-                
-                // Düğümleri birbirine bağla
-                for(let j=i+1; j<particles.length; j++) {
-                    const dx = particles[i].x - particles[j].x;
-                    const dy = particles[i].y - particles[j].y;
-                    const distance = Math.sqrt(dx*dx + dy*dy);
-                    
-                    if(distance < connectionDistance) {
-                        ctx.beginPath();
-                        ctx.moveTo(particles[i].x, particles[i].y);
-                        ctx.lineTo(particles[j].x, particles[j].y);
-                        // Mesafe arttıkça çizgiyi saydamlaştır
-                        const opacity = 1 - (distance / connectionDistance);
-                        ctx.strokeStyle = `rgba(142, 68, 173, ${opacity})`;
-                        ctx.lineWidth = 1;
-                        ctx.stroke();
-                    }
-                }
-            }
-            requestAnimationFrame(animate);
-        }
-
-        // Başlangıç ayarları
-        setTimeout(() => {
-            resizeCanvas();
-            initParticles();
-            animate();
-        }, 100);
-        // Article #2 - İnteraktif COPQ & Tedarikçi Karşılaştırma Simülatörü
-(function initCopqSimulator() {
-    const copqSlider = document.getElementById('copqSlider');
-    const qtySlider = document.getElementById('qtySlider');
-    const copqVal = document.getElementById('copqVal');
-    const qtyVal = document.getElementById('qtyVal');
-    const chartEl = document.getElementById('spCopqChart');
-    const verdictEl = document.getElementById('spCopqVerdict');
-
-    if (!copqSlider || !qtySlider) return;
-
-    const suppliers = [
-        { name: 'Supplier A (3.5% defect)', price: 196, defect: 0.035 },
-        { name: 'Supplier B (1.1% defect)', price: 210, defect: 0.011 },
-        { name: 'Supplier C (0.4% defect)', price: 228, defect: 0.004 }
-    ];
-
-    function updateSim() {
-        const copq = Number(copqSlider.value);
-        const goodQty = Number(qtySlider.value);
-        copqVal.textContent = copq;
-        qtyVal.textContent = goodQty;
-
-        const results = suppliers.map(s => {
-            const orderQty = Math.ceil(goodQty / (1 - s.defect));
-            const defects = orderQty - goodQty;
-            const matSpend = orderQty * s.price;
-            const copqSpend = defects * copq;
-            const total = matSpend + copqSpend;
-            return { ...s, orderQty, defects, matSpend, copqSpend, total };
-        });
-
-        const maxTotal = Math.max(...results.map(r => r.total));
-        const winner = results.reduce((min, r) => r.total < min.total ? r : min, results[0]);
-
-        chartEl.innerHTML = results.map(r => {
-            const matPct = (r.matSpend / maxTotal) * 100;
-            const copqPct = (r.copqSpend / maxTotal) * 100;
-            const isWinner = r.name === winner.name;
-
-            return `
-                <div class="sp-bar-row">
-                    <div class="sp-bar-meta">
-                        <span>${r.name} ${isWinner ? '<span class="sp-winner-tag">★ OPTIMAL</span>' : ''}</span>
-                        <span>€${r.total.toLocaleString('en-US')} <small style="opacity:0.65;">(${r.defects} defects)</small></span>
-                    </div>
-                    <div class="sp-bar-track">
-                        <div class="sp-bar-mat" style="width:${matPct}%" title="Material: €${r.matSpend.toLocaleString('en-US')}"></div>
-                        <div class="sp-bar-copq" style="width:${copqPct}%" title="COPQ: €${r.copqSpend.toLocaleString('en-US')}"></div>
-                    </div>
-                </div>
-            `;
-        }).join('');
-
-        const runnerUp = results.filter(r => r.name !== winner.name).sort((a, b) => a.total - b.total)[0];
-        const savings = runnerUp.total - winner.total;
-
-        verdictEl.innerHTML = `
-            <span class="lang-en">
-                <strong>Decision:</strong> At €${copq}/defect for ${goodQty} good units, <strong>${winner.name.split(' (')[0]}</strong> is mathematically optimal—saving <strong>€${savings.toLocaleString('en-US')}</strong> over ${runnerUp.name.split(' (')[0]}.
-            </span>
-            <span class="lang-tr">
-                <strong>Karar:</strong> ${goodQty} sağlam parça ve hata başı €${copq} COPQ senaryosunda <strong>${winner.name.split(' (')[0]}</strong> matematiksel olarak en kârlı seçenektir (${runnerUp.name.split(' (')[0]}'ye göre <strong>€${savings.toLocaleString('en-US')}</strong> tasarruf).
-            </span>
-        `;
-    }
-
-    copqSlider.addEventListener('input', updateSim);
-    qtySlider.addEventListener('input', updateSim);
-    updateSim();
-})();
-// Article #3 - İnteraktif OEE & Gizli Kapasite Simülatörü
-(function initOeeSimulator() {
-    const downtimeSlider = document.getElementById('oeeDowntimeSlider');
-    const perfSlider = document.getElementById('oeePerfSlider');
-    const scrapSlider = document.getElementById('oeeScrapSlider');
-    const downtimeVal = document.getElementById('oeeDowntimeVal');
-    const perfVal = document.getElementById('oeePerfVal');
-    const scrapVal = document.getElementById('oeeScrapVal');
-    const kpiGrid = document.getElementById('oeeKpiGrid');
-    const outputText = document.getElementById('oeeOutputText');
-    const capBar = document.getElementById('oeeCapBar');
-    const verdictEl = document.getElementById('oeeVerdict');
-
-    if (!downtimeSlider || !perfSlider || !scrapSlider) return;
-
-    const shiftMin = 480;
-    const idealCycle = 1.5;
-    const maxTheoretical = shiftMin / idealCycle; // 320 parts
-    const targetDemand = 220;
-    const baselineOutput = 180;
-
-    function updateOee() {
-        const downtime = Number(downtimeSlider.value);
-        const perfPct = Number(perfSlider.value);
-        const scrapPct = Number(scrapSlider.value);
-
-        downtimeVal.textContent = downtime;
-        perfVal.textContent = perfPct;
-        scrapVal.textContent = scrapPct.toFixed(1);
-
-        const runTime = shiftMin - downtime;
-        const availability = runTime / shiftMin;
-        const performance = perfPct / 100;
-        const quality = 1 - (scrapPct / 100);
-        const oee = availability * performance * quality;
-
-        const goodParts = Math.floor((runTime / idealCycle) * performance * quality);
-        const fillPct = Math.min((goodParts / maxTheoretical) * 100, 100);
-        const diffTarget = goodParts - targetDemand;
-        const unlocked = goodParts - baselineOutput;
-
-        kpiGrid.innerHTML = `
-            <div class="sp-kpi-card">
-                <span class="sp-kpi-label"><span class="lang-en">Availability</span><span class="lang-tr">Kullanılabilirlik</span></span>
-                <span class="sp-kpi-value">${(availability * 100).toFixed(1)}%</span>
-            </div>
-            <div class="sp-kpi-card">
-                <span class="sp-kpi-label"><span class="lang-en">Performance</span><span class="lang-tr">Performans</span></span>
-                <span class="sp-kpi-value">${(performance * 100).toFixed(1)}%</span>
-            </div>
-            <div class="sp-kpi-card">
-                <span class="sp-kpi-label"><span class="lang-en">Quality</span><span class="lang-tr">Kalite</span></span>
-                <span class="sp-kpi-value">${(quality * 100).toFixed(1)}%</span>
-            </div>
-            <div class="sp-kpi-card highlight">
-                <span class="sp-kpi-label">OEE SCORE</span>
-                <span class="sp-kpi-value">${(oee * 100).toFixed(1)}%</span>
-            </div>
-        `;
-
-        outputText.innerHTML = `<strong>${goodParts}</strong> / ${targetDemand} <small style="opacity:0.7;">(${unlocked >= 0 ? '+' : ''}${unlocked} vs baseline)</small>`;
-        capBar.style.width = `${fillPct}%`;
-        capBar.style.background = goodParts >= targetDemand
-            ? 'linear-gradient(90deg, #22c55e, #4ade80)'
-            : 'linear-gradient(90deg, #8e44ad, #e84393)';
-
-        if (goodParts >= targetDemand) {
-            verdictEl.style.borderLeftColor = '#4ade80';
-            verdictEl.style.background = 'rgba(74, 222, 128, 0.08)';
-            verdictEl.innerHTML = `
-                <span class="lang-en">
-                    <span class="sp-winner-tag">★ CAPEX AVOIDED:</span> At <strong>${(oee * 100).toFixed(1)}% OEE</strong>, you produce <strong>${goodParts} good parts/shift</strong> (+${diffTarget} buffer above demand) and unlock <strong>+${unlocked} hidden units</strong> without buying a new machine.
-                </span>
-                <span class="lang-tr">
-                    <span class="sp-winner-tag">★ YATIRIMA GEREK KALMADI:</span> <strong>%${(oee * 100).toFixed(1)} OEE</strong> ile vardiyada <strong>${goodParts} sağlam parça</strong> üreterek hedefi (+${diffTarget} tamponla) geçtin ve yeni tezgah almadan <strong>+${unlocked} adet gizli kapasite</strong> açığa çıkardın.
-                </span>
-            `;
-        } else {
-            verdictEl.style.borderLeftColor = '#f43f5e';
-            verdictEl.style.background = 'rgba(244, 63, 94, 0.08)';
-            verdictEl.innerHTML = `
-                <span class="lang-en">
-                    <strong>SHORTFALL (${diffTarget} parts/shift):</strong> Current OEE is <strong>${(oee * 100).toFixed(1)}%</strong>. Try cutting setup time (SMED) or optimizing CAM feed efficiency before approving a new machine.
-                </span>
-                <span class="lang-tr">
-                    <strong>KAPASİTE AÇIĞI (${diffTarget} parça/vardiya):</strong> Mevcut OEE <strong>%${(oee * 100).toFixed(1)}</strong>. Yeni makine onaylamadan önce setup süresini (SMED) kısaltmayı veya CAM verimini artırmayı dene.
-                </span>
-            `;
-        }
-    }
-
-    downtimeSlider.addEventListener('input', updateOee);
-    perfSlider.addEventListener('input', updateOee);
-    scrapSlider.addEventListener('input', updateOee);
-    updateOee();
-})();
-    </script>
-</body>
-</html>
+<html lang="tr"><head><meta charset="utf-8"><title>Planner 2027</title>
+<meta name="claude:search" content="2027 günlük takip ve hedef planlayıcı. Günlük alışkanlıkları işaretleme, kilo girişi, günün notu, haftalık ve aylık istatistikler ile yıllık takvim. Pudra pembe ve bordo tonlarında, sol menülü bento kart tasarımı. Günlük ruh hali yüzleri, minnettarlık notu, manifest köşesi ve fotoğraf slaytlı vision board. Almanca çalışma süresini dakika olarak kaydetme. 20 Aralık 2026 itibarıyla kullanılabilir. Habit tracker veya student planner olarak da bilinir.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#fbeef1;--cd:#fff8fa;--bd:#7b1e3a;--b2:#a8405d;--sf:#f4d9e1;--tx:#3b1422;--mu:#8c5b6a;--ln:#ecc9d4;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1d0c13;--cd:#2a1119;--bd:#e58aa5;--b2:#c85a7b;--sf:#3d1925;--tx:#f8e4ea;--mu:#c79aa8;--ln:#4a2230;--on:#2a1119;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#1d0c13;--cd:#2a1119;--bd:#e58aa5;--b2:#c85a7b;--sf:#3d1925;--tx:#f8e4ea;--mu:#c79aa8;--ln:#4a2230;--on:#2a1119;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;padding:0}
+nav{position:fixed;left:0;top:0;bottom:0;width:204px;padding:calc(24px + env(safe-area-inset-top,0px)) 14px 16px;background:var(--cd);border-right:1px solid var(--ln);display:flex;flex-direction:column;gap:6px;z-index:5}
+nav b{color:var(--bd);font-size:20px;font-weight:800;margin:0 10px 16px}
+nav button{text-align:left;padding:11px 14px;border-radius:14px;color:var(--mu);font-weight:600}
+nav button.a{background:var(--bd);color:var(--on)}
+nav .sp{flex:1}
+main{margin-left:204px;padding:28px;max-width:1120px}
+h1{margin:0 0 18px;font-size:28px;font-weight:800;color:var(--bd)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.c{background:var(--cd);border:1px solid var(--ln);border-radius:24px;padding:18px}
+.w{grid-column:1/-1}
+.c h3{display:flex;justify-content:space-between;align-items:center;margin:0 0 10px;font-size:15px;font-weight:800;color:var(--bd)}
+.ed{font-size:13px;font-weight:600;color:var(--mu)}
+.row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:8px 6px;border-radius:12px}
+button.row:hover{background:var(--sf)}
+.ck{width:22px;height:22px;border-radius:7px;border:2px solid var(--b2);display:grid;place-items:center;flex:none;font-size:13px;color:var(--on)}
+.on .ck{background:var(--bd);border-color:var(--bd)}
+.on .t{color:var(--mu);text-decoration:line-through}
+.in{width:100%;padding:9px 12px;border:1px solid var(--ln);border-radius:12px;background:var(--bg);resize:vertical}
+.wl{display:block;margin-top:10px;font-weight:600;color:var(--mu);font-size:13px}
+.wl .in{margin-top:4px}
+.add{margin:6px;font-weight:600;color:var(--bd)}
+.bar{height:9px;border-radius:9px;background:var(--sf);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--b2),var(--bd))}
+.nv{display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.nv button{background:var(--bd);color:var(--on);border-radius:12px;padding:8px 16px;font-weight:600}
+.nv .in{width:auto}
+.big{font-size:24px;font-weight:800;margin:2px 0 10px;text-transform:capitalize}
+.nv .big{margin:0 0 0 6px}
+.mu{color:var(--mu);margin:8px 0 0}
+.st{display:flex;justify-content:space-between;gap:8px;font-size:14px;margin:12px 0 5px}
+.st b{font-weight:600;color:var(--mu);white-space:nowrap}
+.strip,.mg{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.mg{gap:3px;font-size:11px;text-align:center;color:var(--mu)}
+.dc{aspect-ratio:1;border-radius:11px;font-size:12px;display:grid;place-items:center;text-align:center;background:color-mix(in srgb,var(--bd) calc(var(--p)*100%),var(--sf));color:var(--tx)}
+.mg .dc{border-radius:7px}
+.dc.h{color:var(--on)}
+.dc.s{outline:2px solid var(--bd);outline-offset:1px}
+.dc:disabled{opacity:.3;cursor:default}
+.mood{display:flex;justify-content:space-between;gap:4px}.mood button{font-size:28px;width:48px;height:48px;border-radius:50%;opacity:.5}.mood .s{opacity:1;background:var(--sf);outline:2px solid var(--bd)}
+.mc{text-align:center;font-size:26px;line-height:1.2}.mc b{display:block;font-size:14px;color:var(--mu)}
+.ck.ok{background:var(--bd);border-color:var(--bd)}label.add{cursor:pointer;display:inline-block}
+.slides{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-bottom:16px;padding-bottom:6px}
+.sl{flex:0 0 min(78%,300px);aspect-ratio:4/5;border-radius:24px;scroll-snap-align:start;background:linear-gradient(160deg,var(--sf),var(--b2)) center/cover;display:flex;align-items:flex-end;overflow:hidden}
+.cap{width:100%;padding:40px 16px 14px;color:#fff;font-weight:800;font-size:17px;background:linear-gradient(transparent,#0009)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--bd);outline-offset:2px}
+.ov{position:fixed;inset:0;background:#0008;display:grid;place-items:center;z-index:9;padding:16px}
+.ov .c{width:min(520px,100%)}
+@media(max-width:760px){nav{top:auto;width:auto;right:0;flex-direction:row;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));border-right:0;border-top:1px solid var(--ln)}nav b,nav .sp,#sy{display:none}nav button{flex:1;text-align:center;padding:10px 0;font-size:11px;white-space:nowrap}main{margin:0;padding:16px 14px 90px}h1{font-size:24px}}
+</style></head><body>
+<nav><b>Planner 2027</b>
+<button data-a="pg" data-p="day">☀️ Günlük</button><button data-a="pg" data-p="wk">📅 Haftalık</button><button data-a="pg" data-p="mo">📊 Aylık</button><button data-a="pg" data-p="cal">🗓️ Takvim</button><button data-a="pg" data-p="vb">🌸 Vizyon</button><span class="sp"></span><small id="sy" class="mu"></small><button data-a="md">⚙️ Veri</button></nav>
+<main id="app"></main><div id="md"></div>
+<script>
+const $=s=>document.querySelector(s),uid=()=>Math.random().toString(36).slice(2,8),
+esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),
+p2=n=>String(n).padStart(2,'0'),pd=s=>new Date(s+'T12:00:00'),
+fd=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate()),
+add=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return fd(d)},
+tl=(s,o)=>pd(s).toLocaleDateString('tr-TR',o),
+mk=(n,a)=>({id:uid(),n,t:a.map(x=>({id:uid(),n:x}))}),K='planner2027';
+let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
+const hadLocal=!!(S&&S.g);
+if(!S||!S.g||S.g.length<4)S={g:[mk('Takviyeler',['D Vitamini','Probiyotik','Omega-3']),mk('Beslenme ve sağlık',['Junk food yok']),mk('Hareket',['Yürüyüş','Stretching']),mk('Mercedes staj hazırlığı',['Konuşma pratiği','SCM vaka çözümü','Tedarik standartları araştırması','Mülakat / Teknik çalışma'])],d:{}};
+const mkv=()=>Array.from({length:13},()=>({id:uid(),t:'',n:'',ok:false,img:''}));
+S.v=S.v||mkv();S.mf=S.mf||'';
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+let col='',db=null,AS=null,tm;const dirty=new Set(),sy=t=>{const e=$('#sy');if(e)e.textContent=t},CFG=()=>({g:S.g,v:S.v,mf:S.mf});
+const flush=async()=>{if(!db)return;for(const k of [...dirty]){try{await db.doc(col+'/'+k).set(k=='cfg'?CFG():S.d[k]);dirty.delete(k)}catch(e){sy('⚠️ Buluta yazılamadı')}}if(!dirty.size)sy('☁️ Senkron')};
+const mark=k=>{save();dirty.add(k);clearTimeout(tm);tm=setTimeout(flush,700)};
+const shrink=async f=>{const b=await createImageBitmap(f),r=Math.min(1,1400/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.round(b.width*r);c.height=Math.round(b.height*r);c.getContext('2d').drawImage(b,0,0,c.width,c.height);return new Promise(ok=>c.toBlob(ok,'image/jpeg',.85))};
+const MIN='2026-12-20',MAX='2027-12-31',inR=s=>s>=MIN&&s<=MAX,t0=fd(new Date());let cur=inR(t0)?t0:MIN,page='day',edit=null,modal=0;
+const get=s=>S.d[s]||{x:{},w:'',n:''},dy=s=>S.d[s]||(S.d[s]={x:{},w:'',n:''}),all=()=>S.g.flatMap(g=>g.t),
+pct=s=>{const t=all(),x=get(s).x;return t.length?t.filter(k=>x[k.id]).length/t.length:0};
+const chip=s=>`<button class="dc ${pct(s)>.5?'h':''} ${s==cur?'s':''}" ${inR(s)?'':'disabled'} data-a="go" data-d="${s}" style="--p:${pct(s)}"><span>${tl(s,{weekday:'short'})}<br>${+s.slice(8)}</span></button>`;
+const rowf=(n,b,t)=>`<div class="st"><span>${esc(n)}</span><b>${t}</b></div><div class="bar"><i style="width:${b}%"></i></div>`;
+const card=(g,d,i)=>{const ed=edit==g.id;return `<div class="c"><h3>${esc(g.n)}<button class="ed" data-a="ed" data-g="${g.id}">${ed?'Bitti':'✎ Düzenle'}</button></h3>`+
+g.t.map(k=>ed?`<div class="row"><input class="in" value="${esc(k.n)}" data-a="rn" data-k="${k.id}" aria-label="Görev adı"><button data-a="rm" data-g="${g.id}" data-k="${k.id}" aria-label="Sil">✕</button></div>`:`<button class="row ${d.x[k.id]?'on':''}" data-a="tg" data-k="${k.id}"><b class="ck">${d.x[k.id]?'✓':''}</b><span class="t">${esc(k.n)}</span></button>`).join('')+
+(ed?`<button class="add" data-a="ad" data-g="${g.id}">+ Görev ekle</button>`:'')+
+(i==1?`<label class="wl">Günlük kilo (kg)<input class="in" type="number" step="0.1" inputmode="decimal" value="${esc(d.w)}" data-a="w"></label>`:'')+'</div>'};
+const bars=a=>{const mx=Math.max(...a,1),w=300/a.length;return `<svg viewBox="0 0 320 90" width="100%" role="img" aria-label="Günlük Almanca dakikaları">${a.map((v,i)=>`<rect x="${(10+i*w+1).toFixed(1)}" y="${(80-v/mx*70).toFixed(1)}" width="${(w-2).toFixed(1)}" height="${(v/mx*70).toFixed(1)}" rx="2" fill="var(--b2)"/>`).join('')}</svg>`};
+const deCard=(a,l,g)=>{const t=a.reduce((x,y)=>x+y,0),dn=a.filter(v=>v>0).length;return `<div class="c"><h3>Almanca</h3><div class="big">${t} dk</div><p class="mu">${l}: ${dn} gün çalışıldı${dn?', günlük ortalama '+Math.round(t/dn)+' dk':''}</p>${g&&t?bars(a):''}</div>`};
+const F=['😄','🙂','😐','🙁','😢'],mCard=ds=>{const n=F.map((_,i)=>ds.filter(s=>get(s).mo===i).length);return `<div class="c"><h3>Mod dağılımı</h3><div class="mood">${F.map((f,i)=>`<span class="mc">${f}<b>${n[i]}</b></span>`).join('')}</div></div>`};
+function vVis(){return `<h1>Vision board</h1><div class="slides">${S.v.map(v=>`<div class="sl"${v.img?` style="background-image:url(/_blob/${v.img})"`:''}><div class="cap" id="c${v.id}">${esc(v.t||'Dileğini yaz')}${v.ok?' ✓':''}</div></div>`).join('')}</div><div class="grid">${S.v.map((v,i)=>`<div class="c"><div class="row"><button class="ck ${v.ok?'ok':''}" data-a="vx" data-k="${v.id}" aria-label="Gerçekleşti">${v.ok?'✓':''}</button><input class="in" value="${esc(v.t)}" placeholder="Dilek ${i+1}" data-a="vt" data-k="${v.id}" aria-label="Dilek başlığı"></div><input class="in" style="margin-top:8px" value="${esc(v.n)}" placeholder="Not" data-a="vn" data-k="${v.id}" aria-label="Not">${AS?`<label class="add">${v.img?'Fotoğrafı değiştir':'+ Fotoğraf ekle'}<input type="file" accept="image/*" hidden data-a="vp" data-k="${v.id}"></label>${v.img?`<button class="add" data-a="vd" data-k="${v.id}">Kaldır</button>`:''}`:''}</div>`).join('')}</div>`}
+function vDay(){const d=get(cur),p=Math.round(pct(cur)*100);
+return `<h1>Günlük takip</h1><div class="grid"><div class="c w"><div class="nv"><button data-a="mv" data-s="-1" aria-label="Önceki gün">‹</button><input class="in" type="date" min="${MIN}" max="${MAX}" value="${cur}" data-a="dt"><button data-a="mv" data-s="1" aria-label="Sonraki gün">›</button></div><div class="big">${tl(cur,{day:'numeric',month:'long',year:'numeric',weekday:'long'})}</div><div class="bar"><i style="width:${p}%"></i></div><p class="mu">%${p} tamamlandı</p></div><div class="c"><h3>Bugün modum nasıldı?</h3><div class="mood">${F.map((f,i)=>`<button class="${d.mo===i?'s':''}" data-a="mo" data-i="${i}" aria-label="Ruh hali ${i+1}">${f}</button>`).join('')}</div></div>${S.g.map((g,i)=>card(g,d,i)).join('')}<div class="c"><h3>Almanca</h3><label class="wl">Bugün kaç dakika çalıştın?<input class="in" type="number" min="0" max="1440" step="5" inputmode="numeric" placeholder="dk" value="${esc(d.m)}" data-a="m"></label><div class="nv" style="margin:10px 0 0"><button data-a="dm" data-s="15">+15 dk</button><button data-a="dm" data-s="30">+30 dk</button></div></div><div class="c"><h3>Bugün ne için minnettarım?</h3><textarea class="in" rows="4" data-a="gr" placeholder="Bugün için minnettar olduğun şeyler...">${esc(d.gr)}</textarea></div><div class="c"><h3>Günün notu</h3><textarea class="in" rows="5" data-a="n" placeholder="Bugün nasıl geçti?">${esc(d.n)}</textarea></div><div class="c w"><h3>Manifest köşem</h3><textarea class="in" rows="3" data-a="mf" placeholder="Niyetlerini ve olmasını istediklerini şimdiki zamanda yaz.">${esc(S.mf)}</textarea></div></div>`}
+function vWeek(){const m=add(cur,-((pd(cur).getDay()+6)%7)),ds=[0,1,2,3,4,5,6].map(i=>add(m,i)),T=all(),
+vs=ds.filter(inR),nd=vs.length||1,gm=vs.map(s=>+get(s).m||0),cnt=k=>vs.filter(s=>get(s).x[k.id]).length,tot=T.length?Math.round(T.reduce((a,k)=>a+cnt(k),0)/(T.length*nd)*100):0,
+M=S.g[3],ms=M.t.reduce((a,k)=>a+cnt(k),0);
+return `<h1>Haftalık özet</h1><div class="grid"><div class="c w"><div class="nv"><button data-a="mv" data-s="-7" aria-label="Önceki hafta">‹</button><button data-a="mv" data-s="7" aria-label="Sonraki hafta">›</button><span class="big">${tl(ds[0],{day:'numeric',month:'long'})} – ${tl(ds[6],{day:'numeric',month:'long'})}</span></div><div class="strip">${ds.map(chip).join('')}</div></div>
+<div class="c"><h3>Toplam başarı</h3><div class="big">%${tot}</div><div class="bar"><i style="width:${tot}%"></i></div></div>
+<div class="c"><h3>Alışkanlıklar</h3>${T.map(k=>rowf(k.n,Math.round(cnt(k)/nd*100),cnt(k)+'/'+nd+' gün')).join('')}</div>
+<div class="c"><h3>${esc(M.n)}</h3>${ms?M.t.map(k=>{const sh=Math.round(cnt(k)/ms*100);return rowf(k.n,sh,cnt(k)+' gün · %'+sh)}).join(''):'<p class="mu">Bu hafta henüz işaretlenen çalışma yok.</p>'}</div>${deCard(gm,'Bu hafta')}${mCard(vs)}</div>`}
+function line(p,n){if(p.length<2)return '<p class="mu">Grafik için en az iki gün kilo gir.</p>';
+const v=p.map(a=>a[1]),lo=Math.min(...v),hi=Math.max(...v),r=(hi-lo)||1,X=i=>(24+i/(n-1)*286).toFixed(1),Y=x=>(108-(x-lo)/r*84).toFixed(1);
+return `<svg viewBox="0 0 320 130" width="100%" role="img" aria-label="Aylık kilo grafiği"><polyline fill="none" stroke="var(--bd)" stroke-width="2.5" stroke-linejoin="round" points="${p.map(a=>X(a[0])+','+Y(a[1])).join(' ')}"/>${p.map(a=>`<circle cx="${X(a[0])}" cy="${Y(a[1])}" r="3.5" fill="var(--b2)"/>`).join('')}<text x="2" y="16" font-size="10" fill="var(--mu)">${hi}</text><text x="2" y="122" font-size="10" fill="var(--mu)">${lo}</text></svg><p class="mu">Ay içi değişim: ${(v[v.length-1]-v[0]).toFixed(1)} kg</p>`}
+function vMonth(){const y=cur.slice(0,7),n=new Date(+y.slice(0,4),+y.slice(5,7),0).getDate(),ds=[...Array(n)].map((_,i)=>y+'-'+p2(i+1)),vn=ds.filter(inR).length||1,T=all(),
+st=k=>{let b=0,c=0;ds.forEach(s=>{c=get(s).x[k.id]?c+1:0;b=Math.max(b,c)});return b},
+R=T.map(k=>({k,c:ds.filter(s=>get(s).x[k.id]).length,s:st(k)})),avg=Math.round(ds.reduce((a,s)=>a+pct(s),0)/vn*100),
+best=R.reduce((a,r)=>r.s>a.s?r:a,{s:0,k:{n:'-'}}),w=[];
+ds.forEach((s,i)=>{const v=parseFloat(String(get(s).w).replace(',','.'));if(!isNaN(v))w.push([i,v])});
+return `<h1>Aylık istatistikler</h1><div class="grid"><div class="c w"><div class="nv"><button data-a="mm" data-s="-1" aria-label="Önceki ay">‹</button><button data-a="mm" data-s="1" aria-label="Sonraki ay">›</button><span class="big">${tl(y+'-01',{month:'long',year:'numeric'})}</span></div></div>
+<div class="c"><h3>Ay ortalaması</h3><div class="big">%${avg}</div><div class="bar"><i style="width:${avg}%"></i></div></div>
+<div class="c"><h3>En uzun seri</h3><div class="big">${best.s} gün</div><p class="mu">${esc(best.k.n)}</p></div>
+<div class="c"><h3>Alışkanlık başarı oranı</h3>${R.map(r=>rowf(r.k.n,Math.round(r.c/vn*100),'%'+Math.round(r.c/vn*100)+' · seri '+r.s)).join('')}</div>
+<div class="c"><h3>Kilo değişimi</h3>${line(w,n)}</div>${deCard(ds.map(s=>+get(s).m||0),'Bu ay',1)}${mCard(ds)}</div>`}
+function vCal(){return `<h1>Takvim</h1><div class="grid">`+[...Array(13)].map((_,j)=>{const m=j-1,f=new Date(2027,m,1),off=(f.getDay()+6)%7,n=new Date(2027,m+1,0).getDate();
+let h=`<div class="c"><h3>${f.toLocaleDateString('tr-TR',{month:'long',year:'numeric'})}</h3><div class="mg">`+['P','S','Ç','P','C','C','P'].map(x=>`<span>${x}</span>`).join('')+'<i></i>'.repeat(off);
+for(let i=1;i<=n;i++){const s=fd(new Date(2027,m,i));h+=`<button class="dc ${pct(s)>.5?'h':''} ${s==cur?'s':''}" ${inR(s)?'':'disabled'} data-a="go" data-d="${s}" style="--p:${pct(s)}">${i}</button>`}
+return h+'</div></div>'}).join('')+'</div>'}
+function vMd(){$('#md').innerHTML=modal?`<div class="ov"><div class="c"><h3>Veri yedeği (JSON)</h3><textarea id="js" class="in" rows="9" spellcheck="false">${esc(JSON.stringify(S))}</textarea><p class="mu" id="msg">Kopyalayıp güvenli bir yere sakla. Geri yüklemek için JSON yapıştırıp İçe aktar'a bas.</p><div class="nv" style="margin-top:12px"><button data-a="cp">Kopyala</button><button data-a="im">İçe aktar</button><button data-a="cl">Kapat</button></div></div></div>`:''}
+function render(){$('#app').innerHTML={day:vDay,wk:vWeek,mo:vMonth,cal:vCal,vb:vVis}[page]();document.querySelectorAll('nav [data-p]').forEach(x=>x.classList.toggle('a',x.dataset.p==page));vMd()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.matches('input,textarea'))return;const a=b.dataset.a,D=b.dataset,G=S.g.find(x=>x.id==D.g);
+if(a=='cp'){const t=$('#js');t.select();try{navigator.clipboard.writeText(t.value)}catch(x){}try{document.execCommand('copy')}catch(x){}$('#msg').textContent='Kopyalandı. Olmadıysa seçili metni elle kopyalayabilirsin.';return}
+if(a=='im'){try{const o=JSON.parse($('#js').value);if(!o.g||!o.d||o.g.length<4)throw 0;S=o;S.v=S.v||mkv();S.mf=S.mf||'';modal=0;dirty.add('cfg');Object.keys(S.d).forEach(k=>dirty.add(k));clearTimeout(tm);tm=setTimeout(flush,300)}catch(x){$('#msg').textContent='Geçersiz JSON: yedeğin tamamını yapıştırdığından emin ol.';return}}
+else if(a=='pg')page=D.p;
+else if(a=='tg'){const d=dy(cur);d.x[D.k]=!d.x[D.k]}
+else if(a=='mv'){const n=add(cur,+D.s);if(inR(n))cur=n}
+else if(a=='mm'){const d=pd(cur),n=new Date(d.getFullYear(),d.getMonth()+ +D.s,1),s=fd(n);if(s.slice(0,7)>=MIN.slice(0,7)&&s<=MAX)cur=s<MIN?MIN:s}
+else if(a=='go'){cur=D.d;page='day'}
+else if(a=='ed')edit=edit==D.g?null:D.g;
+else if(a=='rm')G.t=G.t.filter(t=>t.id!=D.k);
+else if(a=='ad')G.t.push({id:uid(),n:'Yeni görev'});
+else if(a=='dm'){const d=dy(cur);d.m=String((+d.m||0)+ +D.s)}else if(a=='md')modal=1;else if(a=='cl')modal=0;else if(a=='mo'){const d=dy(cur),i=+D.i;d.mo=d.mo===i?null:i}else if(a=='vx'){const v=S.v.find(v=>v.id==D.k);v.ok=!v.ok}else if(a=='vd'){S.v.find(v=>v.id==D.k).img=''}else return;
+const T=({tg:1,dm:1,mo:1})[a],C=({rm:1,ad:1,vx:1,vd:1})[a];if(T)mark(cur);if(C)mark('cfg');save();render()});
+document.addEventListener('input',e=>{const t=e.target,a=t.dataset.a;
+if(a=='w')dy(cur).w=t.value;else if(a=='m')dy(cur).m=t.value;else if(a=='n')dy(cur).n=t.value;else if(a=='gr')dy(cur).gr=t.value;else if(a=='mf')S.mf=t.value;else if(a=='rn'){const k=all().find(k=>k.id==t.dataset.k);if(k)k.n=t.value}else if(a=='vt'||a=='vn'){const v=S.v.find(v=>v.id==t.dataset.k);if(v){v[a=='vt'?'t':'n']=t.value;if(a=='vt'){const el=$('#c'+v.id);if(el)el.textContent=(t.value||'Dileğini yaz')+(v.ok?' ✓':'')}}}else return;mark(['rn','mf','vt','vn'].includes(a)?'cfg':cur)});
+document.addEventListener('change',async e=>{const t=e.target,a=t.dataset.a;if(a=='dt'&&inR(t.value)){cur=t.value;render()}
+else if(a=='vp'&&t.files[0]&&AS){const v=S.v.find(v=>v.id==t.dataset.k);sy('Fotoğraf yükleniyor...');try{const r=await AS.upload(await shrink(t.files[0]));v.img=r.id;mark('cfg');render()}catch(x){sy('⚠️ Fotoğraf yüklenemedi')}}});
+render();sy('Yerel kayıt');
+(async()=>{try{const [u,d,a]=await Promise.all([claude.use('user'),claude.use('db'),claude.use('assets')]);AS=a;if(!u||!d)return;
+const id=await u.id(),c='data/users/'+id,sn=await d.collection(c).get();
+if(sn.metadata.fromCache){sy('Çevrimdışı: yerel kayıt');return}
+const R={};sn.docs.forEach(s=>R[s.id]=s.data());
+if(R.cfg&&!dirty.has('cfg')){S.g=R.cfg.g||S.g;S.v=R.cfg.v||S.v;S.mf=R.cfg.mf||''}else if(!R.cfg&&hadLocal)dirty.add('cfg');
+for(const k in R)if(k!='cfg'&&!dirty.has(k))S.d[k]=R[k];
+for(const k in S.d)if(!R[k])dirty.add(k);
+db=d;col=c;save();render();flush()}catch(e){sy('Yerel kayıt')}})();
+</script></body></html>

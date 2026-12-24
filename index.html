@@ -5,24 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Steel Perspective | Industrial Analysis & Engineering Notes</title>
     <style>
-        /* Gradyan ve Elegant Renk Paleti Tasarımı */
         :root {
-            --bg-dark: #120e16;       
-            --panel-dark: #1e1924;    
-            --accent-purple: #8e44ad; 
-            --neon-pink: #e84393;     
-            --text-light: #f5f6fa;    
-            --text-muted: #b2bec3;    
+            --bg-dark: #120e16;
+            --panel-dark: #1e1924;
+            --accent-purple: #8e44ad;
+            --neon-pink: #e84393;
+            --text-light: #f5f6fa;
+            --text-muted: #b2bec3;
         }
 
-* {
+        *, *::before, *::after {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
-        /* Dil Seçeneği Kontrolü */
+    
         body.lang-en .lang-tr { display: none !important; }
         body.lang-tr .lang-en { display: none !important; }
 
@@ -157,7 +156,7 @@
 
         /* İnteraktif Sayfa Panelleri (Tabs) */
         .page-content {
-            display: none; 
+            display: none;
             max-width: 1200px;
             margin: 0 auto 4rem auto;
             padding: 0 2rem;
@@ -207,18 +206,20 @@
 
         .article-node h2 { margin-top: 1.5rem; margin-bottom: 0.5rem; font-size: 1.3rem; color: #fff; }
         .article-node h3 { margin-top: 1rem; margin-bottom: 0.3rem; font-size: 1.1rem; color: var(--text-light); }
-        .article-node ul { margin-left: 1.5rem; margin-bottom: 1rem; color: var(--text-muted); }
+        .article-node h4 { margin-top: 1rem; margin-bottom: 0.35rem; font-size: 1rem; color: var(--text-light); }
+        .article-node ul, .article-node ol { margin-left: 1.5rem; margin-bottom: 1rem; color: var(--text-muted); }
+        .article-node li { margin-bottom: 0.35rem; }
         .article-node p { margin-bottom: 1rem; color: var(--text-muted); text-align: justify; }
 
         .article-body {
             position: relative;
             overflow: hidden;
-            max-height: 12000px; /* Açık haldeki max boyut */
+            max-height: 12000px;
             transition: max-height 0.6s ease;
         }
 
         .article-body.collapsed {
-            max-height: 180px; /* Gizli haldeki boyut */
+            max-height: 180px;
         }
 
         .article-body.collapsed::after {
@@ -261,7 +262,7 @@
             position: relative;
             overflow: hidden;
         }
-        
+
         #networkCanvas {
             position: absolute;
             top: 0;
@@ -287,181 +288,41 @@
             .nav-links { gap: 15px; }
             .hero-text h1 { font-size: 2.2rem; }
         }
-        /* Article #2 - Interaktif COPQ Simülatörü & Tablo */
-.sp-table-wrap {
-    overflow-x: auto;
-    margin: 18px 0;
-}
-.sp-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.9rem;
-    font-family: monospace;
-}
-.sp-table th, .sp-table td {
-    padding: 10px 12px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-    text-align: left;
-}
-.sp-table th {
-    opacity: 0.75;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    font-size: 0.78rem;
-}
-.sp-sim-box {
-    margin: 24px 0;
-    padding: 20px;
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    border-radius: 8px;
-    background: rgba(255, 255, 255, 0.03);
-}
-.sp-sim-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 16px;
-    font-family: monospace;
-    font-size: 0.85rem;
-    letter-spacing: 0.05em;
-    opacity: 0.9;
-}
-.sp-sim-controls {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 16px;
-    margin-bottom: 20px;
-}
-.sp-control-group label {
-    display: flex;
-    justify-content: space-between;
-    font-size: 0.85rem;
-    margin-bottom: 6px;
-}
-.sp-control-group input[type="range"] {
-    width: 100%;
-    accent-color: #38bdf8;
-    cursor: pointer;
-}
-.sp-chart {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    margin-bottom: 18px;
-}
-.sp-bar-row {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-}
-.sp-bar-meta {
-    display: flex;
-    justify-content: space-between;
-    font-size: 0.85rem;
-    font-family: monospace;
-}
-.sp-bar-track {
-    width: 100%;
-    height: 22px;
-    background: rgba(255, 255, 255, 0.07);
-    border-radius: 4px;
-    overflow: hidden;
-    display: flex;
-}
-.sp-bar-mat {
-    background: #38bdf8;
-    height: 100%;
-    transition: width 0.25s ease;
-}
-.sp-bar-copq {
-    background: #f43f5e;
-    height: 100%;
-    transition: width 0.25s ease;
-}
-.sp-legend {
-    display: flex;
-    gap: 16px;
-    font-size: 0.78rem;
-    opacity: 0.8;
-    margin-bottom: 14px;
-    font-family: monospace;
-}
-.sp-dot {
-    display: inline-block;
-    width: 10px;
-    height: 10px;
-    border-radius: 2px;
-    margin-right: 6px;
-}
-.sp-verdict {
-    padding: 12px 14px;
-    border-left: 3px solid #38bdf8;
-    background: rgba(56, 189, 248, 0.08);
-    font-size: 0.9rem;
-    line-height: 1.5;
-}
-.sp-winner-tag {
-    color: #4ade80;
-    font-weight: 700;
-}
-/* Article #3 - OEE & Gizli Kapasite Simülatörü Ek Stilleri */
-.sp-kpi-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-    gap: 10px;
-    margin-bottom: 18px;
-}
-.sp-kpi-card {
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 6px;
-    padding: 10px 12px;
-    text-align: center;
-    font-family: monospace;
-}
-.sp-kpi-card.highlight {
-    border-color: var(--neon-pink);
-    background: rgba(232, 67, 147, 0.1);
-}
-.sp-kpi-label {
-    display: block;
-    font-size: 0.72rem;
-    opacity: 0.75;
-    text-transform: uppercase;
-    margin-bottom: 4px;
-}
-.sp-kpi-value {
-    font-size: 1.15rem;
-    font-weight: 700;
-    color: var(--text-light);
-}
-.sp-cap-track-wrap {
-    position: relative;
-    margin: 14px 0 22px 0;
-}
-.sp-target-line {
-    position: absolute;
-    top: -6px;
-    bottom: -6px;
-    width: 2px;
-    background: #facc15;
-    z-index: 2;
-}
-.sp-target-label {
-    position: absolute;
-    top: -22px;
-    transform: translateX(-50%);
-    font-size: 0.72rem;
-    font-family: monospace;
-    color: #facc15;
-    white-space: nowrap;
-}
+
+        /* Article #2 - İnteraktif COPQ Simülatörü & Tablo */
+        .sp-table-wrap { overflow-x: auto; margin: 18px 0; }
+        .sp-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; font-family: monospace; }
+        .sp-table th, .sp-table td { padding: 10px 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.12); text-align: left; }
+        .sp-table th { opacity: 0.75; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; font-size: 0.78rem; }
+        .sp-sim-box { margin: 24px 0; padding: 20px; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 8px; background: rgba(255, 255, 255, 0.03); }
+        .sp-sim-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; font-family: monospace; font-size: 0.85rem; letter-spacing: 0.05em; opacity: 0.9; }
+        .sp-sim-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 20px; }
+        .sp-control-group label { display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 6px; }
+        .sp-control-group input[type="range"] { width: 100%; accent-color: #38bdf8; cursor: pointer; }
+        .sp-chart { display: flex; flex-direction: column; gap: 14px; margin-bottom: 18px; }
+        .sp-bar-row { display: flex; flex-direction: column; gap: 5px; }
+        .sp-bar-meta { display: flex; justify-content: space-between; font-size: 0.85rem; font-family: monospace; }
+        .sp-bar-track { width: 100%; height: 22px; background: rgba(255, 255, 255, 0.07); border-radius: 4px; overflow: hidden; display: flex; }
+        .sp-bar-mat { background: #38bdf8; height: 100%; transition: width 0.25s ease; }
+        .sp-bar-copq { background: #f43f5e; height: 100%; transition: width 0.25s ease; }
+        .sp-legend { display: flex; gap: 16px; font-size: 0.78rem; opacity: 0.8; margin-bottom: 14px; font-family: monospace; }
+        .sp-dot { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; }
+        .sp-verdict { padding: 12px 14px; border-left: 3px solid #38bdf8; background: rgba(56, 189, 248, 0.08); font-size: 0.9rem; line-height: 1.5; }
+        .sp-winner-tag { color: #4ade80; font-weight: 700; }
+
+        /* Article #3 - OEE & Gizli Kapasite Simülatörü Ek Stilleri */
+        .sp-kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin-bottom: 18px; }
+        .sp-kpi-card { background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 6px; padding: 10px 12px; text-align: center; font-family: monospace; }
+        .sp-kpi-card.highlight { border-color: var(--neon-pink); background: rgba(232, 67, 147, 0.1); }
+        .sp-kpi-label { display: block; font-size: 0.72rem; opacity: 0.75; text-transform: uppercase; margin-bottom: 4px; }
+        .sp-kpi-value { font-size: 1.15rem; font-weight: 700; color: var(--text-light); }
+        .sp-cap-track-wrap { position: relative; margin: 14px 0 22px 0; }
+        .sp-target-line { position: absolute; top: -6px; bottom: -6px; width: 2px; background: #facc15; z-index: 2; }
+        .sp-target-label { position: absolute; top: -22px; transform: translateX(-50%); font-size: 0.72rem; font-family: monospace; color: #facc15; white-space: nowrap; }
     </style>
 </head>
-<body class="lang-en"> <div class="wave-bg"></div>
+<body class="lang-en">
+    <div class="wave-bg"></div>
 
     <header>
         <nav class="navbar">
@@ -503,7 +364,7 @@
             </div>
             <div class="side-graphic">
                 <canvas id="networkCanvas"></canvas>
-                <div class="graphic-label"> L O G I S T I C S </div>
+                <div class="graphic-label">L O G I S T I C S</div>
             </div>
         </section>
     </main>
@@ -515,432 +376,520 @@
                 <span class="lang-tr">Aylık Makaleler & İncelemeler</span>
             </h2>
 
+            <!-- ARTICLE #5 (YENİ EKLENDİ) -->
             <div class="article-node">
-    <div class="article-meta">
-        <span class="lang-en">December 2026 | Article #4</span>
-        <span class="lang-tr">Aralık 2026 | Makale #4</span>
-    </div>
+                <div class="article-meta">
+                    <span class="lang-en">December 2026 | Article #5</span>
+                    <span class="lang-tr">Aralık 2026 | Makale #5</span>
+                </div>
 
-    <h3 class="article-title">
-        <span class="lang-en">How Much Can You Trust Your Supplier? There Is a Way to Measure It</span>
-        <span class="lang-tr">Tedarikçinize Ne Kadar Güvenebilirsiniz? Bunu Ölçmenin Bir Yolu Var</span>
-    </h3>
+                <h3 class="article-title">
+                    <span class="lang-en">When CAD/CAM Tools Collide: Why Data Transfer Breaks and How to Fix It</span>
+                    <span class="lang-tr">Farklı CAD/CAM Programlarının Çarpışması: Veri Aktarımında Neden Sorun Yaşıyoruz ve Nasıl Çözeriz?</span>
+                </h3>
 
-    <div class="article-body collapsed" id="article4">
-        <p>
-            <span class="lang-en"><strong>The Part Passed. But Is the Process Sound?</strong> You may be holding a part with accurate dimensions and a clean surface. But if tool life is not tracked, the correct setup exists only in one operator's head, and no one knows what to do when raw material is late, you cannot be sure the next batch will turn out the same.</span>
-                <span class="lang-tr"><strong>Parça Sağlam Çıktı. Peki Süreç Sağlam mı?</strong> Ölçüleri tam, yüzeyi temiz bir parça elinizde olabilir. Ama takım ömrü takip edilmiyorsa, doğru ayar yalnızca tek bir operatörün aklındaysa ve hammadde geciktiğinde ne yapılacağı belli değilse, bir sonraki partinin de aynı çıkacağından emin olamazsınız.</span>
-        </p>
-        <h4>
-            <span class="lang-en">The unseen journey of a part</span>
-                <span class="lang-tr">Bir parçanın görünmeyen yolculuğu</span>
-        </h4>
-        <p>
-            <span class="lang-en">Before reaching the machine, every part depends on a chain: a supplier is selected, material is ordered, tools are prepared and the program is written. Then come machining, measurement and shipping. A disruption in one link rarely stays there. A late cutting tool stops the machine, the stopped machine shifts the schedule, and the shifted schedule delays delivery.</span>
-                <span class="lang-tr">Her parça tezgaha gelmeden önce bir zincirden geçer: tedarikçi seçilir, malzeme sipariş edilir, takımlar hazırlanır, program yazılır. Ardından işleme, ölçüm ve sevkiyat gelir. Zincirin bir halkasındaki aksama orada kalmaz. Geciken bir kesici takım tezgahı durdurur, duran tezgah planı kaydırır, kayan plan teslimatı geciktirir.</span>
-        </p>
-        <h4>
-            <span class="lang-en">Turning trust into questions</span>
-                <span class="lang-tr">Güveni sorulara dönüştürmek</span>
-        </h4>
-        <p>
-            <span class="lang-en">The German automotive industry uses the VDA 6.3 process audit to examine this uncertainty systematically. At its core are quite simple questions: How did you choose your supplier? How does the operator know the correct setup? What happens when a defective part appears? How do you stop the same error from recurring? The auditor does not just listen to the answer but also looks for evidence on the shop floor.</span>
-                <span class="lang-tr">Alman otomotiv sektörü bu belirsizliği sistemli biçimde incelemek için VDA 6.3 süreç denetimini kullanır. Temelinde oldukça anlaşılır sorular vardır: Tedarikçinizi neye göre seçtiniz? Operatör doğru ayarı nereden biliyor? Hatalı bir parça çıkarsa ne oluyor? Aynı hatanın tekrarlanmasını nasıl önlüyorsunuz? Denetçi yalnızca cevabı dinlemez, sahada kanıtını da arar.</span>
-        </p>
-        <h4>
-            <span class="lang-en">Why does it matter?</span>
-                <span class="lang-tr">Neden önemli?</span>
-        </h4>
-        <p>
-            <span class="lang-en">The cheapest supplier can become the most expensive option once the cost of defects is added. A machine that looks fully loaded may be losing much of its capacity to downtime. A process audit asks where these hidden losses could originate. Trust is built on evidence, not good intentions.</span>
-                <span class="lang-tr">En düşük fiyatlı tedarikçi, hata maliyeti eklendiğinde en pahalı seçenek olabilir. Dolu görünen bir tezgah, kapasitesinin büyük kısmını duruşlarda kaybediyor olabilir. Süreç denetimi bu görünmeyen kayıpların nereden doğabileceğini sorgular. Güven, iyi niyetle değil kanıtla kurulur.</span>
-        </p>
-        <h4>
-            <span class="lang-en">The seven stops of VDA 6.3</span>
-                <span class="lang-tr">VDA 6.3'ün yedi durağı</span>
-        </h4>
-        <ul>
-            <li>
-                <span class="lang-en"><strong>P1 – Potential Analysis:</strong> Asked before working with a new supplier: Is this company capable of doing the job?</span>
-                <span class="lang-tr"><strong>P1 – Potansiyel Analizi:</strong> Yeni bir tedarikçiyle çalışmadan önce sorulur: Bu firma bu işi yapabilecek durumda mı?</span>
-            </li>
-            <li>
-                <span class="lang-en"><strong>P2 – Project Management:</strong> Who does what, and when? Are resources and risks clear?</span>
-                <span class="lang-tr"><strong>P2 – Proje Yönetimi:</strong> Kim, neyi, ne zaman yapacak? Kaynaklar ve riskler belli mi?</span>
-            </li>
-            <li>
-                <span class="lang-en"><strong>P3 – Planning of Product and Process Development:</strong> Are requirements, capacity and timing properly planned for the part and its production method?</span>
-                <span class="lang-tr"><strong>P3 – Ürün ve Proses Geliştirmenin Planlanması:</strong> Parça ve üretim yöntemi için gereksinimler, kapasite ve takvim doğru planlandı mı?</span>
-            </li>
-            <li>
-                <span class="lang-en"><strong>P4 – Implementation of Product and Process Development:</strong> Is the planned process ready for series production? Do trials and approvals show it?</span>
-                <span class="lang-tr"><strong>P4 – Ürün ve Proses Geliştirmenin Gerçekleştirilmesi:</strong> Planlanan süreç seri üretime hazır mı? Denemeler ve onaylar bunu gösteriyor mu?</span>
-            </li>
-            <li>
-                <span class="lang-en"><strong>P5 – Supplier Management:</strong> How are the supplier's own suppliers selected and monitored?</span>
-                <span class="lang-tr"><strong>P5 – Tedarikçi Yönetimi:</strong> Tedarikçinin kendi tedarikçileri nasıl seçiliyor ve izleniyor?</span>
-            </li>
-            <li>
-                <span class="lang-en"><strong>P6 – Process Analysis of Series Production:</strong> Are material, machines, tools, people and measurement under control on the shop floor?</span>
-                <span class="lang-tr"><strong>P6 – Seri Üretim Proses Analizi:</strong> Sahada malzeme, makine, takım, operatör ve ölçüm kontrol altında mı?</span>
-            </li>
-            <li>
-                <span class="lang-en"><strong>P7 – Customer Care and Service:</strong> What happens if a complaint arrives after delivery, and how is the lesson applied?</span>
-                <span class="lang-tr"><strong>P7 – Müşteri Memnuniyeti ve Hizmet:</strong> Teslimattan sonra şikayet gelirse ne yapılıyor, hatadan nasıl ders çıkarılıyor?</span>
-            </li>
-        </ul>
-        <p>
-            <span class="lang-en"><em>P1 is a separate preliminary assessment; the process audit itself runs through P2–P7. In series production audits, P6 is the most detailed element and usually gets the closest attention.</em></span>
-                <span class="lang-tr"><em>P1 ayrı bir ön değerlendirmedir; süreç denetimi P2–P7 üzerinden yürür. Seri üretimdeki denetimlerde en sık başvurulan ve ağırlığı en yüksek madde P6'dır.</em></span>
-        </p>
-        <h4>
-            <span class="lang-en">Inside P6: What is checked on the shop floor?</span>
-                <span class="lang-tr">P6'nın alt birimleri: Sahada neye bakılır?</span>
-        </h4>
-        <p>
-            <span class="lang-en">Although P6 looks like a single heading, the auditor examines the line piece by piece through these subelements:</span>
-                <span class="lang-tr">VDA 6.3'te P6 tek bir başlık gibi görünse de denetçi hattı şu alt kırılımlarla parça parça tarar:</span>
-        </p>
-        <ul>
-            <li>
-                <span class="lang-en"><strong>P6.1 – Process Inputs:</strong> Is the handover from development to series production complete? Have the current drawing, control plan and approved inputs reached the shop floor?</span>
-                <span class="lang-tr"><strong>P6.1 – Süreç Girdileri (Process Inputs):</strong> Geliştirmeden seri üretime devir-teslim tamamlandı mı; güncel teknik resim, kontrol planı ve onaylı girdiler sahaya indi mi?</span>
-            </li>
-            <li>
-                <span class="lang-en"><strong>P6.2 – Process Management:</strong> Are work instructions up to date? Are critical machine and process parameters under control?</span>
-                <span class="lang-tr"><strong>P6.2 – Süreç Yönetimi (Process Management):</strong> İş talimatları güncel mi; kritik makine ve proses parametreleri kontrol altında mı?</span>
-            </li>
-            <li>
-                <span class="lang-en"><strong>P6.3 – Human Resources:</strong> This is where operator training and competence are checked. Has the person at the machine received the required training, is the skills matrix current, and does shift and backup planning work?</span>
-                <span class="lang-tr"><strong>P6.3 – İnsan Kaynağı (Human Resources):</strong> Operatörün eğitimi ve yetkinliği tam burada kontrol edilir—tezgah başındaki kişi gerekli eğitimi almış mı, yetkinlik matrisi güncel mi ve vardiya/yedekleme planı işliyor mu?</span>
-            </li>
-            <li>
-                <span class="lang-en"><strong>P6.4 – Material Resources / Equipment:</strong> Is preventive maintenance carried out, are dies and fixtures in good condition, and is measuring equipment calibrated?</span>
-                <span class="lang-tr"><strong>P6.4 – Ekipman ve Kaynaklar (Material Resources / Equipment):</strong> Tezgahların önleyici bakımı yapılıyor mu, kalıp/fikstür durumu sağlam mı ve ölçüm aletlerinin kalibrasyonu güncel mi?</span>
-            </li>
-            <li>
-                <span class="lang-en"><strong>P6.5 – Effectiveness and Efficiency:</strong> Are cycle times, losses and process stability monitored?</span>
-                <span class="lang-tr"><strong>P6.5 – Etkinlik ve Verimlilik:</strong> Çevrim süreleri, kayıplar ve süreç kararlılığı izleniyor mu?</span>
-            </li>
-            <li>
-                <span class="lang-en"><strong>P6.6 – Process Outputs and Nonconformity Management:</strong> Are good parts kept separate, are nonconforming products held in locked areas, and is traceability ensured?</span>
-                <span class="lang-tr"><strong>P6.6 – Süreç Çıktıları ve Uygunsuzluk Yönetimi:</strong> Sağlam parçalar karışmadan ayrıştırılıyor mu, hatalı/uygunsuz ürünler kilitli alanlarda tutuluyor ve izlenebilirlik sağlanıyor mu?</span>
-            </li>
-        </ul>
-        <p>
-            <span class="lang-en"><em>Note: P2–P5 and P7 also have their own question catalogs, but they are not divided into fixed subelements like P6.x; they are audited using their own question numbers.</em></span>
-                <span class="lang-tr"><em>Not: VDA 6.3 dokümanlarında P2–P7'nin ayrı soru katalogları bulunur; P6 dışındaki P2–P5 ve P7 başlıkları ise tek tek P6.x gibi sabit alt kodlara ayrılmaz, kendi soru numaralarıyla denetlenir.</em></span>
-        </p>
-    </div>
+                <div class="article-body collapsed" id="article5">
+                    <p>
+                        <span class="lang-en">In modern production lines and multi-team engineering projects, expecting everyone to use the exact same software is rarely realistic. Design may live in <strong>SolidWorks</strong>, surface or simulation work in <strong>Siemens NX</strong> or CATIA, and machining in <strong>Mastercam</strong>. The real risk is not tool diversity itself, but undefined data transfer rules between them.</span>
+                        <span class="lang-tr">Modern bir üretim hattında veya çok ekipli bir mühendislik projesinde herkesin aynı yazılımı kullanması neredeyse imkânsızdır. Tasarım tarafında <strong>SolidWorks</strong> ile çizilen bir parça, analiz veya yüzey modellemede <strong>Siemens NX</strong> ya da CATIA'ya geçebilir; talaşlı imalatta ise <strong>Mastercam</strong> gibi bir CAM yazılımına taşınır. Asıl risk yazılımların farklı olması değil, aralarındaki veri aktarım kurallarının netleşmemesidir.</span>
+                    </p>
 
-    <button class="read-more-btn" onclick="toggleArticle('article4', this)">
-        <span class="lang-en">Continue reading...</span>
-        <span class="lang-tr">Devamını Oku...</span>
-    </button>
-</div>
+                    <h4>
+                        <span class="lang-en">1. Language Gaps and the "Dumb Solid" Concept</span>
+                        <span class="lang-tr">1. Dil Farkı ve "Dumb Solid" Kavramı</span>
+                    </h4>
+                    <p>
+                        <span class="lang-en">A native CAD model stores both the outer shape and its design history (feature tree). When exported to neutral formats (<strong>STEP</strong>, IGES, <strong>Parasolid</strong>), it often becomes a <strong>dumb solid</strong>: the geometry is visible, yet the parametric history is stripped. On the shop floor, an engineer cannot simply edit a hole diameter in the feature tree and must either rework the model or wait for a revision.</span>
+                        <span class="lang-tr">Bir CAD dosyası yalnızca dış kabuğu değil, unsur ağacını (feature tree) ve parametrik geçmişi de taşır. Nötr formatlara (<strong>STEP</strong>, IGES, <strong>Parasolid</strong>) çevrildiğinde ise çoğu zaman <strong>dumb solid (akılsız katı model)</strong> oluşur: geometri görünür ama tasarım geçmişi silinir. Sahadaki mühendis unsur ağacına girip bir deliği kolayca değiştiremez; ya modeli yeniden şekillendirir ya da revizyon bekler.</span>
+                    </p>
 
-            <div class="article-node">
-    <div class="article-meta">
-        <span class="lang-en">September 2026 | Article #3</span>
-        <span class="lang-tr">Eylül 2026 | Makale #3</span>
-    </div>
+                    <h4>
+                        <span class="lang-en">2. Three Common Data Transfer Problems</span>
+                        <span class="lang-tr">2. Veri Aktarımında En Sık Yaşanan 3 Problem</span>
+                    </h4>
+                    <ul>
+                        <li>
+                            <span class="lang-en"><strong>Geometry Loss &amp; Surface Gaps:</strong> Complex curves can develop micro-gaps during translation, causing CAM software to read a closed solid as disconnected surfaces.</span>
+                            <span class="lang-tr"><strong>Geometri Kaybı ve Yüzey Açılmaları:</strong> Karmaşık eğrilerde çevrim sırasında mikro boşluklar oluşabilir; CAM tarafı parçayı katı yerine açık yüzeyler topluluğu olarak okur.</span>
+                        </li>
+                        <li>
+                            <span class="lang-en"><strong>Tolerance &amp; Scale Drift:</strong> Rounding or unit discrepancies can create assembly-fit problems and degrade surface quality.</span>
+                            <span class="lang-tr"><strong>Tolerans ve Ölçek Uyuşmazlıkları:</strong> Yuvarlama veya birim farkları montajda geçme sorunlarına ve yüzey kalitesi kaybına yol açabilir.</span>
+                        </li>
+                        <li>
+                            <span class="lang-en"><strong>Revision Drift:</strong> Sending an outdated STEP file to the shop floor or supplier while design moves forward increases scrap risk.</span>
+                            <span class="lang-tr"><strong>Revizyon Karmaşası:</strong> Tasarım güncellenirken atölyeye veya tedarikçiye eski bir STEP dosyasının gitmesi hatalı parça ve hurda riskini büyütür.</span>
+                        </li>
+                    </ul>
 
-    <h3 class="article-title">
-        <span class="lang-en">The "Buy a New Machine" Illusion: Uncovering Hidden Capacity via OEE & SMED</span>
-        <span class="lang-tr">"Yeni Tezgah Alalım" Yanılsaması: OEE ve SMED ile Gizli Kapasite Analizi</span>
-    </h3>
+                    <h4>
+                        <span class="lang-en">3. Geometry Verification &amp; Healing (Where It Happens)</span>
+                        <span class="lang-tr">3. Geometri Kontrolü ve Onarım (Nerede Yapılır?)</span>
+                    </h4>
+                    <p>
+                        <span class="lang-en">Imported files should always pass built-in verification and healing commands before CAM programming:</span>
+                        <span class="lang-tr">İçeri aktarılan dosyalar CAM'e alınmadan önce yazılımların yerleşik kontrol ve onarım komutlarından geçirilmelidir:</span>
+                    </p>
+                    <ul>
+                        <li>
+                            <span class="lang-en"><strong>SolidWorks:</strong> <em>Evaluate &rarr; Import Diagnostics</em> to detect faulty faces/gaps and heal geometry.</span>
+                            <span class="lang-tr"><strong>SolidWorks:</strong> <em>Evaluate &rarr; Import Diagnostics</em> ile bozuk yüzey/boşluk tespiti ve onarımı.</span>
+                        </li>
+                        <li>
+                            <span class="lang-en"><strong>Siemens NX:</strong> <em>Analysis &rarr; Examine Geometry</em> for inspection; <em>Menu &rarr; Edit &rarr; Surface &rarr; Heal Geometry</em> (or <em>Sew</em>) for repair.</span>
+                            <span class="lang-tr"><strong>Siemens NX:</strong> <em>Analysis &rarr; Examine Geometry</em> (kontrol) ve <em>Menu &rarr; Edit &rarr; Surface &rarr; Heal Geometry</em> / <em>Sew</em> (onarım).</span>
+                        </li>
+                        <li>
+                            <span class="lang-en"><strong>Mastercam:</strong> <em>Model Prep</em> tools plus surface stitching and solid checks before toolpath generation.</span>
+                            <span class="lang-tr"><strong>Mastercam:</strong> Takım yolu oluşturmadan önce <em>Model Prep</em> araçları, yüzey birleştirme ve katı doğrulaması.</span>
+                        </li>
+                    </ul>
 
-    <div class="article-body collapsed" id="article3">
-        <p>
-            <span class="lang-en">
-                When a critical machining supplier falls behind schedule, the fastest reflex is almost always the same: <em>"Our CNC machines are at 100% capacity—we need to invest in a new machine."</em> Before approving a six-figure CAPEX investment, an industrialization engineer must ask a sharper question: <strong>Is capacity truly maxed out, or is it being silently consumed by inefficiency?</strong>
-            </span>
-            <span class="lang-tr">
-                Kritik bir talaşlı imalat tedarikçisi teslimatlarda gecikmeye başladığında ilk refleks neredeyse her zaman aynıdır: <em>"CNC tezgahlarımız %100 dolu, yeni tezgah almamız lazım."</em> Yüksek bütçeli bir makine yatırımını (CAPEX) onaylamadan önce bir endüstriyelleştirme mühendisinin sorması gereken asıl soru şudur: <strong>Gerçekten kapasite mi yetersiz, yoksa mevcut kapasite verimsizliklerle mi tüketiliyor?</strong>
-            </span>
-        </p>
+                    <h4>
+                        <span class="lang-en">4. The SCM Side: Why Bad Files Trigger Procurement Crises</span>
+                        <span class="lang-tr">4. İşin SCM Tarafı: Bozuk Dosya Neden Satın Alma Krizi Yaratır?</span>
+                    </h4>
+                    <ul>
+                        <li>
+                            <span class="lang-en"><strong>Quote Distortion &amp; TCO:</strong> Ambiguous or incomplete dumb solids push suppliers to add risk buffers and manual rework fees, distorting Total Cost of Ownership (TCO).</span>
+                            <span class="lang-tr"><strong>Teklif Sapması ve TCO:</strong> Belirsiz veya eksik bir dumb solid dosya, tedarikçinin fiyatına risk ve ek işçilik olarak yansır; Toplam Sahip Olma Maliyeti (TCO) bozulur.</span>
+                        </li>
+                        <li>
+                            <span class="lang-en"><strong>Lead Time &amp; PPAP Slippage:</strong> Uncaught surface gaps stall CAM programming and push back first-sample approvals and line deliveries.</span>
+                            <span class="lang-tr"><strong>Termin ve PPAP Riski:</strong> Yakalanmayan yüzey açığı CAM'de takılıp ilk numune (PPAP) ve sevkiyat takvimini kaydırır.</span>
+                        </li>
+                        <li>
+                            <span class="lang-en"><strong>Dual-Sourcing &amp; VDA 6.3:</strong> Without strict revision discipline across multiple suppliers, shop-floor and document mismatches surface in audits.</span>
+                            <span class="lang-tr"><strong>Dual-Sourcing ve VDA 6.3:</strong> Çoklu tedarikçi kullanımında revizyon disiplini yoksa denetimlerde saha-doküman uyumsuzluğu doğar.</span>
+                        </li>
+                        <li>
+                            <span class="lang-en"><strong>Hidden Capacity Loss:</strong> Engineering and spindle hours spent fixing broken files erode OEE.</span>
+                            <span class="lang-tr"><strong>Saklı Kapasite Kaybı:</strong> Dosya tamirine harcanan mühendislik ve tezgâh saatleri OEE'yi aşağı çeker.</span>
+                        </li>
+                    </ul>
 
-        <h4>
-            <span class="lang-en">1. Four Shop-Floor Checks Before Approving CAPEX</span>
-            <span class="lang-tr">1. Yeni Makine Yatırımından Önce Sahada Bakılacak 4 Kritik Nokta</span>
-        </h4>
-        <ul>
-            <li>
-                <span class="lang-en"><strong>Setup & Changeover Times (SMED):</strong> Is the spindle actually cutting metal, or are clamping, zeroing, and tool changes eating up hours of the shift? Converting internal setup steps to external preparation (SMED) unlocks immediate runtime.</span>
-                <span class="lang-tr"><strong>Tezgah Bağlama ve Hazırlık Süreleri (SMED):</strong> Tezgah gerçekten talaş mı kaldırıyor, yoksa parça bağlama, sıfırlama ve takım değiştirme süreleri vardiyanın saatlerini mi yiyor? Dış hazırlık (SMED) ve hızlı bağlama fikstürleri anında çalışma süresi kazandırır.</span>
-            </li>
-            <li>
-                <span class="lang-en"><strong>CAM Strategy & Cutting Parameters:</strong> Unoptimized G-codes, excessive air-cutting (rapid travel waste), and conservative feed overrides silently inflate cycle times by 15–25% without anyone noticing.</span>
-                <span class="lang-tr"><strong>CAM Programı ve Kesme Parametreleri:</strong> Optimize edilmemiş G-kodları, gereksiz boşta gezinme (air-cutting) süreleri ve operatör tarafından kısılan ilerleme hızları (feed override) çevrim süresini fark edilmeden %15–25 şişirir.</span>
-            </li>
-            <li>
-                <span class="lang-en"><strong>Unplanned Downtime & Tooling Losses:</strong> Broken inserts, missing tools, and reactive maintenance stop the machine in the middle of production runs—destroying Availability.</span>
-                <span class="lang-tr"><strong>Plansız Duruşlar ve Takım Kayıpları:</strong> Kesici uç kırılmaları, takım bekleme süreleri ve plansız arızalar makineyi üretimin ortasında durdurarak Kullanılabilirliği (Availability) düşürür.</span>
-            </li>
-            <li>
-                <span class="lang-en"><strong>Scrap & Rework:</strong> Producing out-of-tolerance parts forces the shop to machine the same component twice. In that case, demand isn't consuming your capacity—poor quality is.</span>
-                <span class="lang-tr"><strong>Hurda ve Yeniden İşleme (Scrap & Rework):</strong> Ölçü kaçıklığı yüzünden aynı parçayı ikinci kez işlemek zorunda kalıyorsanız, kapasitenizi yiyen şey müşteri talebi değil kalitesizliktir.</span>
-            </li>
-        </ul>
+                    <h4>
+                        <span class="lang-en">Three Golden Rules for SCM Teams</span>
+                        <span class="lang-tr">SCM Ekibi İçin 3 Altın Kural</span>
+                    </h4>
+                    <ol>
+                        <li>
+                            <span class="lang-en"><strong>Locked Package:</strong> Send 3D (STEP/Parasolid), current 2D drawing (PDF), and revision ID together.</span>
+                            <span class="lang-tr"><strong>Kilitli Paket:</strong> 3D dosya (STEP/Parasolid), güncel 2D teknik resim ve revizyon kodunu birlikte gönderin.</span>
+                        </li>
+                        <li>
+                            <span class="lang-en"><strong>Entry Gate:</strong> Do not treat a file as manufacturable before engineering/procurement checks.</span>
+                            <span class="lang-tr"><strong>Giriş Kapısı:</strong> Mühendislik ve satın alma kontrolü olmadan dosyayı "üretilebilir" saymayın.</span>
+                        </li>
+                        <li>
+                            <span class="lang-en"><strong>Lessons Learned:</strong> Log every translation fault into 8D / lessons-learned records.</span>
+                            <span class="lang-tr"><strong>Ders Çıkarılanlar:</strong> Her çevrim hatasını 8D ve ders çıkarılanlar kaydına işleyin.</span>
+                        </li>
+                    </ol>
 
-        <h4>
-            <span class="lang-en">2. The OEE Formula: Turning Gut Feeling into Numbers</span>
-            <span class="lang-tr">2. OEE Formülü: Saha Gözlemini Sayıya Çevirmek</span>
-        </h4>
-        <p>
-            <span class="lang-en">
-                <strong>Overall Equipment Effectiveness (OEE)</strong> combines these losses into a single metric: <code>OEE = Availability × Performance × Quality</code>. A machine that looks "100% busy" on the shop floor often operates at only <strong>50–60% OEE</strong>—meaning nearly half of its theoretical output is lost before parts ever leave the spindle.
-            </span>
-            <span class="lang-tr">
-                <strong>Toplam Ekipman Etkinliği (OEE)</strong>, bu kayıpları tek bir metrikte birleştirir: <code>OEE = Kullanılabilirlik × Performans × Kalite</code>. Sahada "%100 dolu" görünen bir tezgah çoğu zaman yalnızca <strong>%50–60 OEE</strong> ile çalışır; yani teorik üretim gücünün neredeyse yarısı daha parça tezgahtan inmeden kaybolur.
-            </span>
-        </p>
+                    <p>
+                        <span class="lang-en"><strong>Bottom line:</strong> CAD/CAM interoperability is not just a software footnote—it is the first pillar of supply chain resilience.</span>
+                        <span class="lang-tr"><strong>Özetle:</strong> CAD/CAM uyumluluğu bir yazılım detayı değil, tedarik zinciri dayanıklılığının ilk halkasıdır.</span>
+                    </p>
+                </div>
 
-        <h4>
-            <span class="lang-en">3. Interactive OEE & Hidden Capacity Simulator</span>
-            <span class="lang-tr">3. İnteraktif OEE & Gizli Kapasite Simülatörü</span>
-        </h4>
-        <p>
-            <span class="lang-en">
-                <strong>Scenario:</strong> An 8-hour shift (480 min) with a 1.5-min ideal cycle time (max 320 parts/shift). Customer demand is <strong>220 good parts/shift</strong>, but the supplier currently produces only <strong>180</strong>. Adjust the levers below to see if you can hit 220 parts <em>without</em> buying a new CNC machine:
-            </span>
-            <span class="lang-tr">
-                <strong>Senaryo:</strong> 8 saatlik (480 dk) vardiya ve 1,5 dk ideal çevrim süresi (teorik tavan 320 parça/vardiya). Müşteri talebi <strong>220 sağlam parça/vardiya</strong>, ancak tedarikçi şu an sadece <strong>180 parça</strong> çıkarabiliyor. Yeni tezgah almadan 220 hedefini yakalamak için aşağıdaki parametreleri optimize et:
-            </span>
-        </p>
-
-        <!-- İNTERAKTİF OEE & KAPASİTE SİMÜLATÖRÜ -->
-        <div class="sp-sim-box">
-            <div class="sp-sim-header">
-                <span> OEE & Capacity Simulator </span>
-                <span>Target Demand: <strong>220 parts / shift</strong></span>
+                <button class="read-more-btn" onclick="toggleArticle('article5', this)">
+                    <span class="lang-en">Continue reading...</span>
+                    <span class="lang-tr">Devamını Oku...</span>
+                </button>
             </div>
-
-            <div class="sp-sim-controls">
-                <div class="sp-control-group">
-                    <label for="oeeDowntimeSlider">
-                        <span class="lang-en">Setup & Downtime (SMED):</span>
-                        <span class="lang-tr">Setup & Duruş Süresi (SMED):</span>
-                        <strong><span id="oeeDowntimeVal">120</span> min</strong>
-                    </label>
-                    <input type="range" id="oeeDowntimeSlider" min="20" max="180" step="5" value="120">
-                </div>
-                <div class="sp-control-group">
-                    <label for="oeePerfSlider">
-                        <span class="lang-en">CAM / Feed Efficiency:</span>
-                        <span class="lang-tr">CAM / İlerleme Verimi:</span>
-                        <strong><span id="oeePerfVal">80</span>%</strong>
-                    </label>
-                    <input type="range" id="oeePerfSlider" min="60" max="100" step="2" value="80">
-                </div>
-                <div class="sp-control-group">
-                    <label for="oeeScrapSlider">
-                        <span class="lang-en">Scrap & Rework Rate:</span>
-                        <span class="lang-tr">Hurda & Rework Oranı:</span>
-                        <strong><span id="oeeScrapVal">6.0</span>%</strong>
-                    </label>
-                    <input type="range" id="oeeScrapSlider" min="0" max="15" step="0.5" value="6">
-                </div>
-            </div>
-
-            <div class="sp-kpi-grid" id="oeeKpiGrid"></div>
-
-            <div class="sp-bar-meta" style="margin-bottom: 6px;">
-                <span>
-                    <span class="lang-en">Good Output vs. Target (Max 320)</span>
-                    <span class="lang-tr">Sağlam Üretim vs. Hedef (Max 320)</span>
-                </span>
-                <span id="oeeOutputText"></span>
-            </div>
-
-            <div class="sp-cap-track-wrap">
-                <div class="sp-target-line" style="left: 68.75%;">
-                    <span class="sp-target-label">TARGET: 220</span>
-                </div>
-                <div class="sp-bar-track" style="height: 26px;">
-                    <div id="oeeCapBar" style="height:100%; transition: width 0.25s ease, background 0.25s ease;"></div>
-                </div>
-            </div>
-
-            <div class="sp-verdict" id="oeeVerdict"></div>
-        </div>
-
-        <h4>
-            <span class="lang-en">Key Takeaway</span>
-            <span class="lang-tr">Özet Çıkarım</span>
-        </h4>
-        <p>
-            <span class="lang-en">
-                Buying a new machine while running at 56% OEE doesn't solve inefficiency—it just duplicates it at a higher fixed cost. Optimize setup (SMED), CAM cycle time, and first-pass yield first; approve CAPEX only when an already-lean line still cannot meet demand.
-            </span>
-            <span class="lang-tr">
-                %56 OEE ile çalışan bir hatta yeni tezgah almak verimsizliği çözmez; sadece daha yüksek sabit maliyetle kopyalar. Önce setup (SMED), CAM çevrim süresi ve ilk seferde doğru üretim oranını iyileştir; yeni makine yatırımını ancak yalınlaştırılmış bir hat hâlâ talebe yetişemiyorsa onayla.
-            </span>
-        </p>
-    </div>
-
-    <button class="read-more-btn" onclick="toggleArticle('article3', this)">
-        <span class="lang-en">Continue reading...</span>
-        <span class="lang-tr">Devamını Oku...</span>
-    </button>
-</div>
 
             <div class="article-node">
-    <div class="article-meta">
-        <span class="lang-en">July 2026 | Article #2</span>
-        <span class="lang-tr">Temmuz 2026 | Makale #2</span>
-    </div>
-
-    <h3 class="article-title">
-        <span class="lang-en">The Illusion of the Lowest Unit Price: Price vs. Defect Rate</span>
-        <span class="lang-tr">En Düşük Birim Fiyat Yanılsaması: Fiyat ve Hata Oranı Karşılaştırması</span>
-    </h3>
-
-    <div class="article-body collapsed" id="article2">
-        <p>
-            <span class="lang-en">
-                In manufacturing procurement, selecting a supplier based solely on the lowest quoted unit price is one of the most expensive mistakes an engineering team can make. A lower tag price frequently hides a higher defect rate, quietly inflating scrap, incoming inspection labor, and line stoppages.
-            </span>
-            <span class="lang-tr">
-                Üretim satın almasında yalnızca en düşük birim fiyata göre tedarikçi seçmek, bir mühendislik ekibinin yapabileceği en pahalı hatalardan biridir. Düşük etiket fiyatı çoğu zaman yüksek bir hata oranını gizler; bu da fire, giriş kalite kontrol işçiliği ve hat duruşlarını sessizce şişirir.
-            </span>
-        </p>
-
-        <h4>
-            <span class="lang-en">1. Effective Cost per Good Part (Yield-Adjusted)</span>
-            <span class="lang-tr">1. Sağlam Parça Başına Efektif Maliyet (Verim Düzeltmeli)</span>
-        </h4>
-        <p>
-            <span class="lang-en">
-                When defective units are scrapped, total spend is absorbed solely by the good parts reaching assembly: <code>Effective Cost = Unit Price / (1 - p)</code>. For a 1,250 good-unit requirement:
-            </span>
-            <span class="lang-tr">
-                Hatalı parçalar hurdaya ayrıldığında toplam harcama yalnızca montaja ulaşan sağlam parçaların sırtına biner: <code>Efektif Maliyet = Birim Fiyat / (1 - p)</code>. 1.250 sağlam parça ihtiyacı için tablo şu şekilde oluşur:
-            </span>
-        </p>
-
-        <div class="sp-table-wrap">
-            <table class="sp-table">
-                <thead>
-                    <tr>
-                        <th><span class="lang-en">Supplier</span><span class="lang-tr">Tedarikçi</span></th>
-                        <th><span class="lang-en">Unit Price</span><span class="lang-tr">Birim Fiyat</span></th>
-                        <th><span class="lang-en">Defect (p)</span><span class="lang-tr">Hata (p)</span></th>
-                        <th><span class="lang-en">Effective Cost</span><span class="lang-tr">Efektif Fiyat</span></th>
-                        <th><span class="lang-en">Defects</span><span class="lang-tr">Fire (Adet)</span></th>
-                        <th><span class="lang-en">Material Spend</span><span class="lang-tr">Malzeme Tutarı</span></th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><strong>Supplier A</strong></td>
-                        <td>€196.00</td>
-                        <td>3.5%</td>
-                        <td>€203.11</td>
-                        <td>46</td>
-                        <td>€254,016</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Supplier B</strong></td>
-                        <td>€210.00</td>
-                        <td>1.1%</td>
-                        <td>€212.34</td>
-                        <td>14</td>
-                        <td>€265,440</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Supplier C</strong></td>
-                        <td>€228.00</td>
-                        <td>0.4%</td>
-                        <td>€228.92</td>
-                        <td>6</td>
-                        <td>€286,368</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-
-        <h4>
-            <span class="lang-en">2. Interactive Break-Even & COPQ Simulator</span>
-            <span class="lang-tr">2. İnteraktif Başa Baş & Kalitesizlik Maliyeti (COPQ) Simülatörü</span>
-        </h4>
-        <p>
-            <span class="lang-en">
-                Even after scrap, Supplier A looks €11,424 cheaper than Supplier B—until you factor in the <strong>Cost of Poor Quality (COPQ)</strong> per defective part (line stoppages, sorting, rework). Drag the sliders below to see where the break-even threshold (<strong>€357/defect</strong>) flips the optimal supplier:
-            </span>
-            <span class="lang-tr">
-                Fire düşülse bile Supplier A, Supplier B'den €11.424 daha ucuz görünür—ta ki hatalı parça başına <strong>Kalitesizlik Maliyetini (COPQ)</strong> (hat duruşu, ayıklama, yeniden işleme) hesaba katana kadar. Aşağıdaki kaydırma çubuklarını oynatarak başa baş eşiğinin (<strong>€357/hata</strong>) kazanan tedarikçiyi nasıl değiştirdiğini test edebilirsin:
-            </span>
-        </p>
-
-        <!-- INTERAKTİF GRAFİK & SİMÜLATÖR -->
-        <div class="sp-sim-box">
-            <div class="sp-sim-header">
-                <span> SP&COPQ Simulator </span>
-                <span>Break-Even (A vs B): <strong>€357 / defect</strong></span>
-            </div>
-
-            <div class="sp-sim-controls">
-                <div class="sp-control-group">
-                    <label for="copqSlider">
-                        <span class="lang-en">Cost per Defect (COPQ):</span>
-                        <span class="lang-tr">Hatalı Parça Maliyeti (COPQ):</span>
-                        <strong>€<span id="copqVal">400</span></strong>
-                    </label>
-                    <input type="range" id="copqSlider" min="0" max="1000" step="10" value="400">
+                <div class="article-meta">
+                    <span class="lang-en">December 2026 | Article #4</span>
+                    <span class="lang-tr">Aralık 2026 | Makale #4</span>
                 </div>
-                <div class="sp-control-group">
-                    <label for="qtySlider">
-                        <span class="lang-en">Required Good Units:</span>
-                        <span class="lang-tr">Gerekli Sağlam Adet:</span>
-                        <strong><span id="qtyVal">1250</span></strong>
-                    </label>
-                    <input type="range" id="qtySlider" min="500" max="5000" step="250" value="1250">
+
+                <h3 class="article-title">
+                    <span class="lang-en">How Much Can You Trust Your Supplier? There Is a Way to Measure It</span>
+                    <span class="lang-tr">Tedarikçinize Ne Kadar Güvenebilirsiniz? Bunu Ölçmenin Bir Yolu Var</span>
+                </h3>
+
+                <div class="article-body collapsed" id="article4">
+                    <p>
+                        <span class="lang-en"><strong>The Part Passed. But Is the Process Sound?</strong> You may be holding a part with accurate dimensions and a clean surface. But if tool life is not tracked, the correct setup exists only in one operator's head, and no one knows what to do when raw material is late, you cannot be sure the next batch will turn out the same.</span>
+                        <span class="lang-tr"><strong>Parça Sağlam Çıktı. Peki Süreç Sağlam mı?</strong> Ölçüleri tam, yüzeyi temiz bir parça elinizde olabilir. Ama takım ömrü takip edilmiyorsa, doğru ayar yalnızca tek bir operatörün aklındaysa ve hammadde geciktiğinde ne yapılacağı belli değilse, bir sonraki partinin de aynı çıkacağından emin olamazsınız.</span>
+                    </p>
+                    <h4>
+                        <span class="lang-en">The unseen journey of a part</span>
+                        <span class="lang-tr">Bir parçanın görünmeyen yolculuğu</span>
+                    </h4>
+                    <p>
+                        <span class="lang-en">Before reaching the machine, every part depends on a chain: a supplier is selected, material is ordered, tools are prepared and the program is written. Then come machining, measurement and shipping. A disruption in one link rarely stays there. A late cutting tool stops the machine, the stopped machine shifts the schedule, and the shifted schedule delays delivery.</span>
+                        <span class="lang-tr">Her parça tezgaha gelmeden önce bir zincirden geçer: tedarikçi seçilir, malzeme sipariş edilir, takımlar hazırlanır, program yazılır. Ardından işleme, ölçüm ve sevkiyat gelir. Zincirin bir halkasındaki aksama orada kalmaz. Geciken bir kesici takım tezgahı durdurur, duran tezgah planı kaydırır, kayan plan teslimatı geciktirir.</span>
+                    </p>
+                    <h4>
+                        <span class="lang-en">Turning trust into questions</span>
+                        <span class="lang-tr">Güveni sorulara dönüştürmek</span>
+                    </h4>
+                    <p>
+                        <span class="lang-en">The German automotive industry uses the VDA 6.3 process audit to examine this uncertainty systematically. At its core are quite simple questions: How did you choose your supplier? How does the operator know the correct setup? What happens when a defective part appears? How do you stop the same error from recurring? The auditor does not just listen to the answer but also looks for evidence on the shop floor.</span>
+                        <span class="lang-tr">Alman otomotiv sektörü bu belirsizliği sistemli biçimde incelemek için VDA 6.3 süreç denetimini kullanır. Temelinde oldukça anlaşılır sorular vardır: Tedarikçinizi neye göre seçtiniz? Operatör doğru ayarı nereden biliyor? Hatalı bir parça çıkarsa ne oluyor? Aynı hatanın tekrarlanmasını nasıl önlüyorsunuz? Denetçi yalnızca cevabı dinlemez, sahada kanıtını da arar.</span>
+                    </p>
+                    <h4>
+                        <span class="lang-en">Why does it matter?</span>
+                        <span class="lang-tr">Neden önemli?</span>
+                    </h4>
+                    <p>
+                        <span class="lang-en">The cheapest supplier can become the most expensive option once the cost of defects is added. A machine that looks fully loaded may be losing much of its capacity to downtime. A process audit asks where these hidden losses could originate. Trust is built on evidence, not good intentions.</span>
+                        <span class="lang-tr">En düşük fiyatlı tedarikçi, hata maliyeti eklendiğinde en pahalı seçenek olabilir. Dolu görünen bir tezgah, kapasitesinin büyük kısmını duruşlarda kaybediyor olabilir. Süreç denetimi bu görünmeyen kayıpların nereden doğabileceğini sorgular. Güven, iyi niyetle değil kanıtla kurulur.</span>
+                    </p>
+                    <h4>
+                        <span class="lang-en">The seven stops of VDA 6.3</span>
+                        <span class="lang-tr">VDA 6.3'ün yedi durağı</span>
+                    </h4>
+                    <ul>
+                        <li>
+                            <span class="lang-en"><strong>P1 – Potential Analysis:</strong> Asked before working with a new supplier: Is this company capable of doing the job?</span>
+                            <span class="lang-tr"><strong>P1 – Potansiyel Analizi:</strong> Yeni bir tedarikçiyle çalışmadan önce sorulur: Bu firma bu işi yapabilecek durumda mı?</span>
+                        </li>
+                        <li>
+                            <span class="lang-en"><strong>P2 – Project Management:</strong> Who does what, and when? Are resources and risks clear?</span>
+                            <span class="lang-tr"><strong>P2 – Proje Yönetimi:</strong> Kim, neyi, ne zaman yapacak? Kaynaklar ve riskler belli mi?</span>
+                        </li>
+                        <li>
+                            <span class="lang-en"><strong>P3 – Planning of Product and Process Development:</strong> Are requirements, capacity and timing properly planned for the part and its production method?</span>
+                            <span class="lang-tr"><strong>P3 – Ürün ve Proses Geliştirmenin Planlanması:</strong> Parça ve üretim yöntemi için gereksinimler, kapasite ve takvim doğru planlandı mı?</span>
+                        </li>
+                        <li>
+                            <span class="lang-en"><strong>P4 – Implementation of Product and Process Development:</strong> Is the planned process ready for series production? Do trials and approvals show it?</span>
+                            <span class="lang-tr"><strong>P4 – Ürün ve Proses Geliştirmenin Gerçekleştirilmesi:</strong> Planlanan süreç seri üretime hazır mı? Denemeler ve onaylar bunu gösteriyor mu?</span>
+                        </li>
+                        <li>
+                            <span class="lang-en"><strong>P5 – Supplier Management:</strong> How are the supplier's own suppliers selected and monitored?</span>
+                            <span class="lang-tr"><strong>P5 – Tedarikçi Yönetimi:</strong> Tedarikçinin kendi tedarikçileri nasıl seçiliyor ve izleniyor?</span>
+                        </li>
+                        <li>
+                            <span class="lang-en"><strong>P6 – Process Analysis of Series Production:</strong> Are material, machines, tools, people and measurement under control on the shop floor?</span>
+                            <span class="lang-tr"><strong>P6 – Seri Üretim Proses Analizi:</strong> Sahada malzeme, makine, takım, operatör ve ölçüm kontrol altında mı?</span>
+                        </li>
+                        <li>
+                            <span class="lang-en"><strong>P7 – Customer Care and Service:</strong> What happens if a complaint arrives after delivery, and how is the lesson applied?</span>
+                            <span class="lang-tr"><strong>P7 – Müşteri Memnuniyeti ve Hizmet:</strong> Teslimattan sonra şikayet gelirse ne yapılıyor, hatadan nasıl ders çıkarılıyor?</span>
+                        </li>
+                    </ul>
+                    <p>
+                        <span class="lang-en"><em>P1 is a separate preliminary assessment; the process audit itself runs through P2–P7. In series production audits, P6 is the most detailed element and usually gets the closest attention.</em></span>
+                        <span class="lang-tr"><em>P1 ayrı bir ön değerlendirmedir; süreç denetimi P2–P7 üzerinden yürür. Seri üretimdeki denetimlerde en sık başvurulan ve ağırlığı en yüksek madde P6'dır.</em></span>
+                    </p>
+                    <h4>
+                        <span class="lang-en">Inside P6: What is checked on the shop floor?</span>
+                        <span class="lang-tr">P6'nın alt birimleri: Sahada neye bakılır?</span>
+                    </h4>
+                    <p>
+                        <span class="lang-en">Although P6 looks like a single heading, the auditor examines the line piece by piece through these subelements:</span>
+                        <span class="lang-tr">VDA 6.3'te P6 tek bir başlık gibi görünse de denetçi hattı şu alt kırılımlarla parça parça tarar:</span>
+                    </p>
+                    <ul>
+                        <li>
+                            <span class="lang-en"><strong>P6.1 – Process Inputs:</strong> Is the handover from development to series production complete? Have the current drawing, control plan and approved inputs reached the shop floor?</span>
+                            <span class="lang-tr"><strong>P6.1 – Süreç Girdileri (Process Inputs):</strong> Geliştirmeden seri üretime devir-teslim tamamlandı mı; güncel teknik resim, kontrol planı ve onaylı girdiler sahaya indi mi?</span>
+                        </li>
+                        <li>
+                            <span class="lang-en"><strong>P6.2 – Process Management:</strong> Are work instructions up to date? Are critical machine and process parameters under control?</span>
+                            <span class="lang-tr"><strong>P6.2 – Süreç Yönetimi (Process Management):</strong> İş talimatları güncel mi; kritik makine ve proses parametreleri kontrol altında mı?</span>
+                        </li>
+                        <li>
+                            <span class="lang-en"><strong>P6.3 – Human Resources:</strong> This is where operator training and competence are checked. Has the person at the machine received the required training, is the skills matrix current, and does shift and backup planning work?</span>
+                            <span class="lang-tr"><strong>P6.3 – İnsan Kaynağı (Human Resources):</strong> Operatörün eğitimi ve yetkinliği tam burada kontrol edilir—tezgah başındaki kişi gerekli eğitimi almış mı, yetkinlik matrisi güncel mi ve vardiya/yedekleme planı işliyor mu?</span>
+                        </li>
+                        <li>
+                            <span class="lang-en"><strong>P6.4 – Material Resources / Equipment:</strong> Is preventive maintenance carried out, are dies and fixtures in good condition, and is measuring equipment calibrated?</span>
+                            <span class="lang-tr"><strong>P6.4 – Ekipman ve Kaynaklar (Material Resources / Equipment):</strong> Tezgahların önleyici bakımı yapılıyor mu, kalıp/fikstür durumu sağlam mı ve ölçüm aletlerinin kalibrasyonu güncel mi?</span>
+                        </li>
+                        <li>
+                            <span class="lang-en"><strong>P6.5 – Effectiveness and Efficiency:</strong> Are cycle times, losses and process stability monitored?</span>
+                            <span class="lang-tr"><strong>P6.5 – Etkinlik ve Verimlilik:</strong> Çevrim süreleri, kayıplar ve süreç kararlılığı izleniyor mu?</span>
+                        </li>
+                        <li>
+                            <span class="lang-en"><strong>P6.6 – Process Outputs and Nonconformity Management:</strong> Are good parts kept separate, are nonconforming products held in locked areas, and is traceability ensured?</span>
+                            <span class="lang-tr"><strong>P6.6 – Süreç Çıktıları ve Uygunsuzluk Yönetimi:</strong> Sağlam parçalar karışmadan ayrıştırılıyor mu, hatalı/uygunsuz ürünler kilitli alanlarda tutuluyor ve izlenebilirlik sağlanıyor mu?</span>
+                        </li>
+                    </ul>
+                    <p>
+                        <span class="lang-en"><em>Note: P2–P5 and P7 also have their own question catalogs, but they are not divided into fixed subelements like P6.x; they are audited using their own question numbers.</em></span>
+                        <span class="lang-tr"><em>Not: VDA 6.3 dokümanlarında P2–P7'nin ayrı soru katalogları bulunur; P6 dışındaki P2–P5 ve P7 başlıkları ise tek tek P6.x gibi sabit alt kodlara ayrılmaz, kendi soru numaralarıyla denetlenir.</em></span>
+                    </p>
                 </div>
+
+                <button class="read-more-btn" onclick="toggleArticle('article4', this)">
+                    <span class="lang-en">Continue reading...</span>
+                    <span class="lang-tr">Devamını Oku...</span>
+                </button>
             </div>
 
-            <div class="sp-legend">
-                <span><i class="sp-dot" style="background:#38bdf8;"></i><span class="lang-en">Material Spend</span><span class="lang-tr">Malzeme Maliyeti</span></span>
-                <span><i class="sp-dot" style="background:#f43f5e;"></i><span class="lang-en">Quality Failure Cost (COPQ)</span><span class="lang-tr">Kalitesizlik Maliyeti (COPQ)</span></span>
+            <div class="article-node">
+                <div class="article-meta">
+                    <span class="lang-en">September 2026 | Article #3</span>
+                    <span class="lang-tr">Eylül 2026 | Makale #3</span>
+                </div>
+
+                <h3 class="article-title">
+                    <span class="lang-en">The "Buy a New Machine" Illusion: Uncovering Hidden Capacity via OEE & SMED</span>
+                    <span class="lang-tr">"Yeni Tezgah Alalım" Yanılsaması: OEE ve SMED ile Gizli Kapasite Analizi</span>
+                </h3>
+
+                <div class="article-body collapsed" id="article3">
+                    <p>
+                        <span class="lang-en">When a critical machining supplier falls behind schedule, the fastest reflex is almost always the same: <em>"Our CNC machines are at 100% capacity—we need to invest in a new machine."</em> Before approving a six-figure CAPEX investment, an industrialization engineer must ask a sharper question: <strong>Is capacity truly maxed out, or is it being silently consumed by inefficiency?</strong></span>
+                        <span class="lang-tr">Kritik bir talaşlı imalat tedarikçisi teslimatlarda gecikmeye başladığında ilk refleks neredeyse her zaman aynıdır: <em>"CNC tezgahlarımız %100 dolu, yeni tezgah almamız lazım."</em> Yüksek bütçeli bir makine yatırımını (CAPEX) onaylamadan önce bir endüstriyelleştirme mühendisinin sorması gereken asıl soru şudur: <strong>Gerçekten kapasite mi yetersiz, yoksa mevcut kapasite verimsizliklerle mi tüketiliyor?</strong></span>
+                    </p>
+
+                    <h4>
+                        <span class="lang-en">1. Four Shop-Floor Checks Before Approving CAPEX</span>
+                        <span class="lang-tr">1. Yeni Makine Yatırımından Önce Sahada Bakılacak 4 Kritik Nokta</span>
+                    </h4>
+                    <ul>
+                        <li>
+                            <span class="lang-en"><strong>Setup & Changeover Times (SMED):</strong> Is the spindle actually cutting metal, or are clamping, zeroing, and tool changes eating up hours of the shift? Converting internal setup steps to external preparation (SMED) unlocks immediate runtime.</span>
+                            <span class="lang-tr"><strong>Tezgah Bağlama ve Hazırlık Süreleri (SMED):</strong> Tezgah gerçekten talaş mı kaldırıyor, yoksa parça bağlama, sıfırlama ve takım değiştirme süreleri vardiyanın saatlerini mi yiyor? Dış hazırlık (SMED) ve hızlı bağlama fikstürleri anında çalışma süresi kazandırır.</span>
+                        </li>
+                        <li>
+                            <span class="lang-en"><strong>CAM Strategy & Cutting Parameters:</strong> Unoptimized G-codes, excessive air-cutting (rapid travel waste), and conservative feed overrides silently inflate cycle times by 15–25% without anyone noticing.</span>
+                            <span class="lang-tr"><strong>CAM Programı ve Kesme Parametreleri:</strong> Optimize edilmemiş G-kodları, gereksiz boşta gezinme (air-cutting) süreleri ve operatör tarafından kısılan ilerleme hızları (feed override) çevrim süresini fark edilmeden %15–25 şişirir.</span>
+                        </li>
+                        <li>
+                            <span class="lang-en"><strong>Unplanned Downtime & Tooling Losses:</strong> Broken inserts, missing tools, and reactive maintenance stop the machine in the middle of production runs—destroying Availability.</span>
+                            <span class="lang-tr"><strong>Plansız Duruşlar ve Takım Kayıpları:</strong> Kesici uç kırılmaları, takım bekleme süreleri ve plansız arızalar makineyi üretimin ortasında durdurarak Kullanılabilirliği (Availability) düşürür.</span>
+                        </li>
+                        <li>
+                            <span class="lang-en"><strong>Scrap & Rework:</strong> Producing out-of-tolerance parts forces the shop to machine the same component twice. In that case, demand isn't consuming your capacity—poor quality is.</span>
+                            <span class="lang-tr"><strong>Hurda ve Yeniden İşleme (Scrap & Rework):</strong> Ölçü kaçıklığı yüzünden aynı parçayı ikinci kez işlemek zorunda kalıyorsanız, kapasitenizi yiyen şey müşteri talebi değil kalitesizliktir.</span>
+                        </li>
+                    </ul>
+
+                    <h4>
+                        <span class="lang-en">2. The OEE Formula: Turning Gut Feeling into Numbers</span>
+                        <span class="lang-tr">2. OEE Formülü: Saha Gözlemini Sayıya Çevirmek</span>
+                    </h4>
+                    <p>
+                        <span class="lang-en"><strong>Overall Equipment Effectiveness (OEE)</strong> combines these losses into a single metric: <code>OEE = Availability × Performance × Quality</code>. A machine that looks "100% busy" on the shop floor often operates at only <strong>50–60% OEE</strong>—meaning nearly half of its theoretical output is lost before parts ever leave the spindle.</span>
+                        <span class="lang-tr"><strong>Toplam Ekipman Etkinliği (OEE)</strong>, bu kayıpları tek bir metrikte birleştirir: <code>OEE = Kullanılabilirlik × Performans × Kalite</code>. Sahada "%100 dolu" görünen bir tezgah çoğu zaman yalnızca <strong>%50–60 OEE</strong> ile çalışır; yani teorik üretim gücünün neredeyse yarısı daha parça tezgahtan inmeden kaybolur.</span>
+                    </p>
+
+                    <h4>
+                        <span class="lang-en">3. Interactive OEE & Hidden Capacity Simulator</span>
+                        <span class="lang-tr">3. İnteraktif OEE & Gizli Kapasite Simülatörü</span>
+                    </h4>
+                    <p>
+                        <span class="lang-en"><strong>Scenario:</strong> An 8-hour shift (480 min) with a 1.5-min ideal cycle time (max 320 parts/shift). Customer demand is <strong>220 good parts/shift</strong>, but the supplier currently produces only <strong>180</strong>. Adjust the levers below to see if you can hit 220 parts <em>without</em> buying a new CNC machine:</span>
+                        <span class="lang-tr"><strong>Senaryo:</strong> 8 saatlik (480 dk) vardiya ve 1,5 dk ideal çevrim süresi (teorik tavan 320 parça/vardiya). Müşteri talebi <strong>220 sağlam parça/vardiya</strong>, ancak tedarikçi şu an sadece <strong>180 parça</strong> çıkarabiliyor. Yeni tezgah almadan 220 hedefini yakalamak için aşağıdaki parametreleri optimize et:</span>
+                    </p>
+
+                    <div class="sp-sim-box">
+                        <div class="sp-sim-header">
+                            <span>OEE &amp; Capacity Simulator</span>
+                            <span>Target Demand: <strong>220 parts / shift</strong></span>
+                        </div>
+
+                        <div class="sp-sim-controls">
+                            <div class="sp-control-group">
+                                <label for="oeeDowntimeSlider">
+                                    <span class="lang-en">Setup & Downtime (SMED):</span>
+                                    <span class="lang-tr">Setup & Duruş Süresi (SMED):</span>
+                                    <strong><span id="oeeDowntimeVal">120</span> min</strong>
+                                </label>
+                                <input type="range" id="oeeDowntimeSlider" min="20" max="180" step="5" value="120">
+                            </div>
+                            <div class="sp-control-group">
+                                <label for="oeePerfSlider">
+                                    <span class="lang-en">CAM / Feed Efficiency:</span>
+                                    <span class="lang-tr">CAM / İlerleme Verimi:</span>
+                                    <strong><span id="oeePerfVal">80</span>%</strong>
+                                </label>
+                                <input type="range" id="oeePerfSlider" min="60" max="100" step="2" value="80">
+                            </div>
+                            <div class="sp-control-group">
+                                <label for="oeeScrapSlider">
+                                    <span class="lang-en">Scrap & Rework Rate:</span>
+                                    <span class="lang-tr">Hurda & Rework Oranı:</span>
+                                    <strong><span id="oeeScrapVal">6.0</span>%</strong>
+                                </label>
+                                <input type="range" id="oeeScrapSlider" min="0" max="15" step="0.5" value="6">
+                            </div>
+                        </div>
+
+                        <div class="sp-kpi-grid" id="oeeKpiGrid"></div>
+
+                        <div class="sp-bar-meta" style="margin-bottom: 6px;">
+                            <span>
+                                <span class="lang-en">Good Output vs. Target (Max 320)</span>
+                                <span class="lang-tr">Sağlam Üretim vs. Hedef (Max 320)</span>
+                            </span>
+                            <span id="oeeOutputText"></span>
+                        </div>
+
+                        <div class="sp-cap-track-wrap">
+                            <div class="sp-target-line" style="left: 68.75%;">
+                                <span class="sp-target-label">TARGET: 220</span>
+                            </div>
+                            <div class="sp-bar-track" style="height: 26px;">
+                                <div id="oeeCapBar" style="height:100%; transition: width 0.25s ease, background 0.25s ease;"></div>
+                            </div>
+                        </div>
+
+                        <div class="sp-verdict" id="oeeVerdict"></div>
+                    </div>
+
+                    <h4>
+                        <span class="lang-en">Key Takeaway</span>
+                        <span class="lang-tr">Özet Çıkarım</span>
+                    </h4>
+                    <p>
+                        <span class="lang-en">Buying a new machine while running at 56% OEE doesn't solve inefficiency—it just duplicates it at a higher fixed cost. Optimize setup (SMED), CAM cycle time, and first-pass yield first; approve CAPEX only when an already-lean line still cannot meet demand.</span>
+                        <span class="lang-tr">%56 OEE ile çalışan bir hatta yeni tezgah almak verimsizliği çözmez; sadece daha yüksek sabit maliyetle kopyalar. Önce setup (SMED), CAM çevrim süresi ve ilk seferde doğru üretim oranını iyileştir; yeni makine yatırımını ancak yalınlaştırılmış bir hat hâlâ talebe yetişemiyorsa onayla.</span>
+                    </p>
+                </div>
+
+                <button class="read-more-btn" onclick="toggleArticle('article3', this)">
+                    <span class="lang-en">Continue reading...</span>
+                    <span class="lang-tr">Devamını Oku...</span>
+                </button>
             </div>
 
-            <div class="sp-chart" id="spCopqChart"></div>
+            <div class="article-node">
+                <div class="article-meta">
+                    <span class="lang-en">July 2026 | Article #2</span>
+                    <span class="lang-tr">Temmuz 2026 | Makale #2</span>
+                </div>
 
-            <div class="sp-verdict" id="spCopqVerdict"></div>
-        </div>
+                <h3 class="article-title">
+                    <span class="lang-en">The Illusion of the Lowest Unit Price: Price vs. Defect Rate</span>
+                    <span class="lang-tr">En Düşük Birim Fiyat Yanılsaması: Fiyat ve Hata Oranı Karşılaştırması</span>
+                </h3>
 
-        <h4>
-            <span class="lang-en">3. Why Fixed Inspection Penalties Flip Low-Cost Parts</span>
-            <span class="lang-tr">3. Sabit Giriş Kontrol Cezaları Ucuz Parçalarda Sıralamayı Nasıl Tersine Çevirir?</span>
-        </h4>
-        <p>
-            <span class="lang-en">
-                In TCO models, OEMs often apply a fixed incoming inspection penalty (e.g., <strong>+€2.50/unit</strong>) whenever a supplier's defect rate exceeds 3.0%. On a €200 housing, +€2.50 barely shifts the ranking. On a <strong>€3.80 cable harness</strong>, however, that same +€2.50 pushes real TCO to <strong>€6.30</strong>—instantly turning the "cheapest" vendor into the most expensive option on the shortlist.
-            </span>
-            <span class="lang-tr">
-                Toplam Sahip Olma Maliyeti (TCO) modellerinde üreticiler, hata oranı %3,0'ı aşan tedarikçilere genellikle sabit bir giriş kontrol cezası (örneğin <strong>+€2,50/adet</strong>) uygular. €200'luk bir gövdede +€2,50 sıralamayı pek değiştirmez. Ancak <strong>€3,80'luk bir kablo demetinde</strong> aynı +€2,50 cezası gerçek TCO'yu <strong>€6,30</strong>'a fırlatarak kağıt üzerindeki en ucuz tedarikçiyi anında en pahalı seçeneğe dönüştürür.
-            </span>
-        </p>
-    </div>
+                <div class="article-body collapsed" id="article2">
+                    <p>
+                        <span class="lang-en">In manufacturing procurement, selecting a supplier based solely on the lowest quoted unit price is one of the most expensive mistakes an engineering team can make. A lower tag price frequently hides a higher defect rate, quietly inflating scrap, incoming inspection labor, and line stoppages.</span>
+                        <span class="lang-tr">Üretim satın almasında yalnızca en düşük birim fiyata göre tedarikçi seçmek, bir mühendislik ekibinin yapabileceği en pahalı hatalardan biridir. Düşük etiket fiyatı çoğu zaman yüksek bir hata oranını gizler; bu da fire, giriş kalite kontrol işçiliği ve hat duruşlarını sessizce şişirir.</span>
+                    </p>
 
-    <!-- NOT: Aşağıdaki onclick fonksiyon adını Article #1'deki butonunla aynı yap -->
-    <button class="read-more-btn" onclick="toggleArticle('article2', this)">
-        <span class="lang-en">Continue reading...</span>
-        <span class="lang-tr">Devamını Oku...</span>
-    </button>
-</div>
-            
+                    <h4>
+                        <span class="lang-en">1. Effective Cost per Good Part (Yield-Adjusted)</span>
+                        <span class="lang-tr">1. Sağlam Parça Başına Efektif Maliyet (Verim Düzeltmeli)</span>
+                    </h4>
+                    <p>
+                        <span class="lang-en">When defective units are scrapped, total spend is absorbed solely by the good parts reaching assembly: <code>Effective Cost = Unit Price / (1 - p)</code>. For a 1,250 good-unit requirement:</span>
+                        <span class="lang-tr">Hatalı parçalar hurdaya ayrıldığında toplam harcama yalnızca montaja ulaşan sağlam parçaların sırtına biner: <code>Efektif Maliyet = Birim Fiyat / (1 - p)</code>. 1.250 sağlam parça ihtiyacı için tablo şu şekilde oluşur:</span>
+                    </p>
+
+                    <div class="sp-table-wrap">
+                        <table class="sp-table">
+                            <thead>
+                                <tr>
+                                    <th><span class="lang-en">Supplier</span><span class="lang-tr">Tedarikçi</span></th>
+                                    <th><span class="lang-en">Unit Price</span><span class="lang-tr">Birim Fiyat</span></th>
+                                    <th><span class="lang-en">Defect (p)</span><span class="lang-tr">Hata (p)</span></th>
+                                    <th><span class="lang-en">Effective Cost</span><span class="lang-tr">Efektif Fiyat</span></th>
+                                    <th><span class="lang-en">Defects</span><span class="lang-tr">Fire (Adet)</span></th>
+                                    <th><span class="lang-en">Material Spend</span><span class="lang-tr">Malzeme Tutarı</span></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Supplier A</strong></td>
+                                    <td>€196.00</td>
+                                    <td>3.5%</td>
+                                    <td>€203.11</td>
+                                    <td>46</td>
+                                    <td>€254,016</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Supplier B</strong></td>
+                                    <td>€210.00</td>
+                                    <td>1.1%</td>
+                                    <td>€212.34</td>
+                                    <td>14</td>
+                                    <td>€265,440</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Supplier C</strong></td>
+                                    <td>€228.00</td>
+                                    <td>0.4%</td>
+                                    <td>€228.92</td>
+                                    <td>6</td>
+                                    <td>€286,368</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h4>
+                        <span class="lang-en">2. Interactive Break-Even & COPQ Simulator</span>
+                        <span class="lang-tr">2. İnteraktif Başa Baş & Kalitesizlik Maliyeti (COPQ) Simülatörü</span>
+                    </h4>
+                    <p>
+                        <span class="lang-en">Even after scrap, Supplier A looks €11,424 cheaper than Supplier B—until you factor in the <strong>Cost of Poor Quality (COPQ)</strong> per defective part (line stoppages, sorting, rework). Drag the sliders below to see where the break-even threshold (<strong>€357/defect</strong>) flips the optimal supplier:</span>
+                        <span class="lang-tr">Fire düşülse bile Supplier A, Supplier B'den €11.424 daha ucuz görünür—ta ki hatalı parça başına <strong>Kalitesizlik Maliyetini (COPQ)</strong> (hat duruşu, ayıklama, yeniden işleme) hesaba katana kadar. Aşağıdaki kaydırma çubuklarını oynatarak başa baş eşiğinin (<strong>€357/hata</strong>) kazanan tedarikçiyi nasıl değiştirdiğini test edebilirsin:</span>
+                    </p>
+
+                    <div class="sp-sim-box">
+                        <div class="sp-sim-header">
+                            <span>COPQ Simulator</span>
+                            <span>Break-Even (A vs B): <strong>€357 / defect</strong></span>
+                        </div>
+
+                        <div class="sp-sim-controls">
+                            <div class="sp-control-group">
+                                <label for="copqSlider">
+                                    <span class="lang-en">Cost per Defect (COPQ):</span>
+                                    <span class="lang-tr">Hatalı Parça Maliyeti (COPQ):</span>
+                                    <strong>€<span id="copqVal">400</span></strong>
+                                </label>
+                                <input type="range" id="copqSlider" min="0" max="1000" step="10" value="400">
+                            </div>
+                            <div class="sp-control-group">
+                                <label for="qtySlider">
+                                    <span class="lang-en">Required Good Units:</span>
+                                    <span class="lang-tr">Gerekli Sağlam Adet:</span>
+                                    <strong><span id="qtyVal">1250</span></strong>
+                                </label>
+                                <input type="range" id="qtySlider" min="500" max="5000" step="250" value="1250">
+                            </div>
+                        </div>
+
+                        <div class="sp-legend">
+                            <span><i class="sp-dot" style="background:#38bdf8;"></i><span class="lang-en">Material Spend</span><span class="lang-tr">Malzeme Maliyeti</span></span>
+                            <span><i class="sp-dot" style="background:#f43f5e;"></i><span class="lang-en">Quality Failure Cost (COPQ)</span><span class="lang-tr">Kalitesizlik Maliyeti (COPQ)</span></span>
+                        </div>
+
+                        <div class="sp-chart" id="spCopqChart"></div>
+
+                        <div class="sp-verdict" id="spCopqVerdict"></div>
+                    </div>
+
+                    <h4>
+                        <span class="lang-en">3. Why Fixed Inspection Penalties Flip Low-Cost Parts</span>
+                        <span class="lang-tr">3. Sabit Giriş Kontrol Cezaları Ucuz Parçalarda Sıralamayı Nasıl Tersine Çevirir?</span>
+                    </h4>
+                    <p>
+                        <span class="lang-en">In TCO models, OEMs often apply a fixed incoming inspection penalty (e.g., <strong>+€2.50/unit</strong>) whenever a supplier's defect rate exceeds 3.0%. On a €200 housing, +€2.50 barely shifts the ranking. On a <strong>€3.80 cable harness</strong>, however, that same +€2.50 pushes real TCO to <strong>€6.30</strong>—instantly turning the "cheapest" vendor into the most expensive option on the shortlist.</span>
+                        <span class="lang-tr">Toplam Sahip Olma Maliyeti (TCO) modellerinde üreticiler, hata oranı %3,0'ı aşan tedarikçilere genellikle sabit bir giriş kontrol cezası (örneğin <strong>+€2,50/adet</strong>) uygular. €200'luk bir gövdede +€2,50 sıralamayı pek değiştirmez. Ancak <strong>€3,80'luk bir kablo demetinde</strong> aynı +€2,50 cezası gerçek TCO'yu <strong>€6,30</strong>'a fırlatarak kağıt üzerindeki en ucuz tedarikçiyi anında en pahalı seçeneğe dönüştürür.</span>
+                    </p>
+                </div>
+
+                <button class="read-more-btn" onclick="toggleArticle('article2', this)">
+                    <span class="lang-en">Continue reading...</span>
+                    <span class="lang-tr">Devamını Oku...</span>
+                </button>
+            </div>
+
             <div class="article-node">
                 <div class="article-meta">
                     <span class="lang-en">May 2026 | Article #1</span>
                     <span class="lang-tr">Mayıs 2026 | Makale #1</span>
                 </div>
-                
+
                 <div class="article-body collapsed" id="article1">
                     <h2 style="color:white; margin-top:0;">How Does Tool Shortage Affect a Production Line?</h2>
                     <p>In manufacturing systems, efficiency is often associated with advanced machinery and automation. However, in practice, one of the most critical issues that can disrupt production flow is frequently overlooked: <strong>tool shortage</strong>.</p>
                     <p>In CNC-based and machining-intensive production environments, tool shortages can create chain reactions that affect not only a single operation but the entire production schedule.</p>
-                    
+
                     <h2>What Is Tool Shortage?</h2>
                     <p>Tool shortage refers to the unavailability of required cutting tools, fixtures, or production equipment at the right time or in sufficient quantity. This situation may arise due to:</p>
                     <ul>
@@ -951,25 +900,25 @@
                         <li>Operational losses or tool breakages</li>
                     </ul>
                     <p>Although it may seem like a simple issue, its impact on production systems can be significant.</p>
-                    
+
                     <h2>Effects on the Production Line</h2>
                     <p>The impact of tool shortage is not limited to the stoppage of a single machine. It is typically systemic and cascades through the entire production flow.</p>
-                    
+
                     <h3>1. Machine Downtime</h3>
                     <p>The most direct effect is the interruption of the affected operation. CNC machines or workstations cannot continue production without the required tool, resulting in unplanned downtime.</p>
-                    
+
                     <h3>2. Decrease in OEE (Overall Equipment Effectiveness)</h3>
                     <p>As machine availability decreases, overall equipment effectiveness declines. This is one of the most important metrics used to measure production performance.</p>
-                    
+
                     <h3>3. Production Planning Disruptions</h3>
                     <p>Production schedules are usually built on tight timelines. Any delay in one operation creates deviations that affect all subsequent processes.</p>
-                    
+
                     <h3>4. Emergency Procurement and Cost Increase</h3>
                     <p>Replacing missing tools urgently often comes at a higher cost. Express shipping, alternative suppliers, or emergency purchasing increase overall expenses.</p>
-                    
+
                     <h3>5. Quality Risks</h3>
                     <p>In some cases, production continues using alternative or incompatible tools. This can negatively affect surface quality, tolerances, and part durability.</p>
-                    
+
                     <h2>Supply Chain Perspective</h2>
                     <p>Tool shortage is not only a shop-floor issue; it is also a <strong>supply chain management problem</strong>. Key aspects include:</p>
                     <ul>
@@ -979,7 +928,7 @@
                         <li>Integration of ERP/MES systems</li>
                     </ul>
                     <p>Especially in just-in-time production systems, even minor delays can affect the entire structure.</p>
-                    
+
                     <h2>Possible Mitigation Strategies</h2>
                     <p>Several approaches can help reduce the risk of tool shortages:</p>
                     <ul>
@@ -990,11 +939,11 @@
                         <li>Standardizing tool usage where possible</li>
                     </ul>
                     <p>These strategies improve not only inventory control but also production continuity.</p>
-                    
+
                     <h2>Conclusion</h2>
                     <p>Tool shortage may appear as a minor operational issue on the surface, but in reality, it represents a critical breaking point within production systems. In modern manufacturing, sustainability and efficiency are determined not only by machine capacity, but also by how effectively the unseen details are managed.</p>
                 </div>
-                
+
                 <button class="read-more-btn" onclick="toggleArticle('article1', this)">
                     <span class="lang-en">Continue reading...</span>
                     <span class="lang-tr">Devamını Oku...</span>
@@ -1028,20 +977,14 @@
     </footer>
 
     <script>
-        // Sayfa Geçiş Sistemi
         function switchPage(pageName) {
-            document.querySelectorAll('.page-content').forEach(page => {
-                page.classList.remove('active-page');
-            });
-            document.querySelectorAll('.nav-links a').forEach(link => {
-                link.classList.remove('active');
-            });
+            document.querySelectorAll('.page-content').forEach(page => page.classList.remove('active-page'));
+            document.querySelectorAll('.nav-links a').forEach(link => link.classList.remove('active'));
             document.getElementById('page-' + pageName).classList.add('active-page');
             document.getElementById('nav-' + pageName).classList.add('active');
             window.scrollTo({top: 0, behavior: 'smooth'});
         }
 
-        // Dil Değiştirme Sistemi (Switch)
         function toggleLanguage() {
             const body = document.body;
             if (body.classList.contains('lang-en')) {
@@ -1053,7 +996,6 @@
             }
         }
 
-        // Makale "Devamını Oku" Genişletme Sistemi
         function toggleArticle(articleId, btn) {
             const article = document.getElementById(articleId);
             if (article.classList.contains('collapsed')) {
@@ -1065,19 +1007,18 @@
             }
         }
 
-        // Dinamik Ağ (Network Node) Animasyonu - Canvas API
         const canvas = document.getElementById('networkCanvas');
         const ctx = canvas.getContext('2d');
-        
+
         function resizeCanvas() {
             canvas.width = canvas.parentElement.clientWidth;
             canvas.height = canvas.parentElement.clientHeight;
         }
         window.addEventListener('resize', resizeCanvas);
-        
+
         let particles = [];
-        const particleCount = 40; // Düğüm sayısı
-        const connectionDistance = 100; // Çizgi bağlanma mesafesi
+        const particleCount = 40;
+        const connectionDistance = 100;
 
         class Particle {
             constructor() {
@@ -1090,8 +1031,8 @@
             update() {
                 this.x += this.vx;
                 this.y += this.vy;
-                if(this.x < 0 || this.x > canvas.width) this.vx *= -1;
-                if(this.y < 0 || this.y > canvas.height) this.vy *= -1;
+                if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
             }
             draw() {
                 ctx.beginPath();
@@ -1103,31 +1044,23 @@
 
         function initParticles() {
             particles = [];
-            for(let i=0; i<particleCount; i++){
-                particles.push(new Particle());
-            }
+            for (let i = 0; i < particleCount; i++) particles.push(new Particle());
         }
 
         function animate() {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
-            
-            for(let i=0; i<particles.length; i++) {
+            for (let i = 0; i < particles.length; i++) {
                 particles[i].update();
                 particles[i].draw();
-                
-                // Düğümleri birbirine bağla
-                for(let j=i+1; j<particles.length; j++) {
+                for (let j = i + 1; j < particles.length; j++) {
                     const dx = particles[i].x - particles[j].x;
                     const dy = particles[i].y - particles[j].y;
-                    const distance = Math.sqrt(dx*dx + dy*dy);
-                    
-                    if(distance < connectionDistance) {
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+                    if (distance < connectionDistance) {
                         ctx.beginPath();
                         ctx.moveTo(particles[i].x, particles[i].y);
                         ctx.lineTo(particles[j].x, particles[j].y);
-                        // Mesafe arttıkça çizgiyi saydamlaştır
-                        const opacity = 1 - (distance / connectionDistance);
-                        ctx.strokeStyle = `rgba(142, 68, 173, ${opacity})`;
+                        ctx.strokeStyle = `rgba(142, 68, 173, ${1 - distance / connectionDistance})`;
                         ctx.lineWidth = 1;
                         ctx.stroke();
                     }
@@ -1136,179 +1069,139 @@
             requestAnimationFrame(animate);
         }
 
-        // Başlangıç ayarları
         setTimeout(() => {
             resizeCanvas();
             initParticles();
             animate();
         }, 100);
-        // Article #2 - İnteraktif COPQ & Tedarikçi Karşılaştırma Simülatörü
-(function initCopqSimulator() {
-    const copqSlider = document.getElementById('copqSlider');
-    const qtySlider = document.getElementById('qtySlider');
-    const copqVal = document.getElementById('copqVal');
-    const qtyVal = document.getElementById('qtyVal');
-    const chartEl = document.getElementById('spCopqChart');
-    const verdictEl = document.getElementById('spCopqVerdict');
 
-    if (!copqSlider || !qtySlider) return;
+        (function initCopqSimulator() {
+            const copqSlider = document.getElementById('copqSlider');
+            const qtySlider = document.getElementById('qtySlider');
+            const copqVal = document.getElementById('copqVal');
+            const qtyVal = document.getElementById('qtyVal');
+            const chartEl = document.getElementById('spCopqChart');
+            const verdictEl = document.getElementById('spCopqVerdict');
+            if (!copqSlider || !qtySlider) return;
 
-    const suppliers = [
-        { name: 'Supplier A (3.5% defect)', price: 196, defect: 0.035 },
-        { name: 'Supplier B (1.1% defect)', price: 210, defect: 0.011 },
-        { name: 'Supplier C (0.4% defect)', price: 228, defect: 0.004 }
-    ];
+            const suppliers = [
+                { name: 'Supplier A (3.5% defect)', price: 196, defect: 0.035 },
+                { name: 'Supplier B (1.1% defect)', price: 210, defect: 0.011 },
+                { name: 'Supplier C (0.4% defect)', price: 228, defect: 0.004 }
+            ];
 
-    function updateSim() {
-        const copq = Number(copqSlider.value);
-        const goodQty = Number(qtySlider.value);
-        copqVal.textContent = copq;
-        qtyVal.textContent = goodQty;
+            function updateSim() {
+                const copq = Number(copqSlider.value);
+                const goodQty = Number(qtySlider.value);
+                copqVal.textContent = copq;
+                qtyVal.textContent = goodQty;
 
-        const results = suppliers.map(s => {
-            const orderQty = Math.ceil(goodQty / (1 - s.defect));
-            const defects = orderQty - goodQty;
-            const matSpend = orderQty * s.price;
-            const copqSpend = defects * copq;
-            const total = matSpend + copqSpend;
-            return { ...s, orderQty, defects, matSpend, copqSpend, total };
-        });
+                const results = suppliers.map(s => {
+                    const orderQty = Math.ceil(goodQty / (1 - s.defect));
+                    const defects = orderQty - goodQty;
+                    const matSpend = orderQty * s.price;
+                    const copqSpend = defects * copq;
+                    return { ...s, orderQty, defects, matSpend, copqSpend, total: matSpend + copqSpend };
+                });
 
-        const maxTotal = Math.max(...results.map(r => r.total));
-        const winner = results.reduce((min, r) => r.total < min.total ? r : min, results[0]);
+                const maxTotal = Math.max(...results.map(r => r.total));
+                const winner = results.reduce((min, r) => r.total < min.total ? r : min, results[0]);
 
-        chartEl.innerHTML = results.map(r => {
-            const matPct = (r.matSpend / maxTotal) * 100;
-            const copqPct = (r.copqSpend / maxTotal) * 100;
-            const isWinner = r.name === winner.name;
+                chartEl.innerHTML = results.map(r => {
+                    const matPct = (r.matSpend / maxTotal) * 100;
+                    const copqPct = (r.copqSpend / maxTotal) * 100;
+                    const isWinner = r.name === winner.name;
+                    return `
+                        <div class="sp-bar-row">
+                            <div class="sp-bar-meta">
+                                <span>${r.name} ${isWinner ? '<span class="sp-winner-tag">★ OPTIMAL</span>' : ''}</span>
+                                <span>€${r.total.toLocaleString('en-US')} <small style="opacity:0.65;">(${r.defects} defects)</small></span>
+                            </div>
+                            <div class="sp-bar-track">
+                                <div class="sp-bar-mat" style="width:${matPct}%"></div>
+                                <div class="sp-bar-copq" style="width:${copqPct}%"></div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
 
-            return `
-                <div class="sp-bar-row">
-                    <div class="sp-bar-meta">
-                        <span>${r.name} ${isWinner ? '<span class="sp-winner-tag">★ OPTIMAL</span>' : ''}</span>
-                        <span>€${r.total.toLocaleString('en-US')} <small style="opacity:0.65;">(${r.defects} defects)</small></span>
-                    </div>
-                    <div class="sp-bar-track">
-                        <div class="sp-bar-mat" style="width:${matPct}%" title="Material: €${r.matSpend.toLocaleString('en-US')}"></div>
-                        <div class="sp-bar-copq" style="width:${copqPct}%" title="COPQ: €${r.copqSpend.toLocaleString('en-US')}"></div>
-                    </div>
-                </div>
-            `;
-        }).join('');
+                const runnerUp = results.filter(r => r.name !== winner.name).sort((a, b) => a.total - b.total)[0];
+                const savings = runnerUp.total - winner.total;
 
-        const runnerUp = results.filter(r => r.name !== winner.name).sort((a, b) => a.total - b.total)[0];
-        const savings = runnerUp.total - winner.total;
+                verdictEl.innerHTML = `
+                    <span class="lang-en"><strong>Decision:</strong> At €${copq}/defect for ${goodQty} good units, <strong>${winner.name.split(' (')[0]}</strong> is mathematically optimal—saving <strong>€${savings.toLocaleString('en-US')}</strong> over ${runnerUp.name.split(' (')[0]}.</span>
+                    <span class="lang-tr"><strong>Karar:</strong> ${goodQty} sağlam parça ve hata başı €${copq} COPQ senaryosunda <strong>${winner.name.split(' (')[0]}</strong> matematiksel olarak en kârlı seçenektir (${runnerUp.name.split(' (')[0]}'ye göre <strong>€${savings.toLocaleString('en-US')}</strong> tasarruf).</span>
+                `;
+            }
 
-        verdictEl.innerHTML = `
-            <span class="lang-en">
-                <strong>Decision:</strong> At €${copq}/defect for ${goodQty} good units, <strong>${winner.name.split(' (')[0]}</strong> is mathematically optimal—saving <strong>€${savings.toLocaleString('en-US')}</strong> over ${runnerUp.name.split(' (')[0]}.
-            </span>
-            <span class="lang-tr">
-                <strong>Karar:</strong> ${goodQty} sağlam parça ve hata başı €${copq} COPQ senaryosunda <strong>${winner.name.split(' (')[0]}</strong> matematiksel olarak en kârlı seçenektir (${runnerUp.name.split(' (')[0]}'ye göre <strong>€${savings.toLocaleString('en-US')}</strong> tasarruf).
-            </span>
-        `;
-    }
+            copqSlider.addEventListener('input', updateSim);
+            qtySlider.addEventListener('input', updateSim);
+            updateSim();
+        })();
 
-    copqSlider.addEventListener('input', updateSim);
-    qtySlider.addEventListener('input', updateSim);
-    updateSim();
-})();
-// Article #3 - İnteraktif OEE & Gizli Kapasite Simülatörü
-(function initOeeSimulator() {
-    const downtimeSlider = document.getElementById('oeeDowntimeSlider');
-    const perfSlider = document.getElementById('oeePerfSlider');
-    const scrapSlider = document.getElementById('oeeScrapSlider');
-    const downtimeVal = document.getElementById('oeeDowntimeVal');
-    const perfVal = document.getElementById('oeePerfVal');
-    const scrapVal = document.getElementById('oeeScrapVal');
-    const kpiGrid = document.getElementById('oeeKpiGrid');
-    const outputText = document.getElementById('oeeOutputText');
-    const capBar = document.getElementById('oeeCapBar');
-    const verdictEl = document.getElementById('oeeVerdict');
+        (function initOeeSimulator() {
+            const downtimeSlider = document.getElementById('oeeDowntimeSlider');
+            const perfSlider = document.getElementById('oeePerfSlider');
+            const scrapSlider = document.getElementById('oeeScrapSlider');
+            const downtimeVal = document.getElementById('oeeDowntimeVal');
+            const perfVal = document.getElementById('oeePerfVal');
+            const scrapVal = document.getElementById('oeeScrapVal');
+            const kpiGrid = document.getElementById('oeeKpiGrid');
+            const outputText = document.getElementById('oeeOutputText');
+            const capBar = document.getElementById('oeeCapBar');
+            const verdictEl = document.getElementById('oeeVerdict');
+            if (!downtimeSlider || !perfSlider || !scrapSlider) return;
 
-    if (!downtimeSlider || !perfSlider || !scrapSlider) return;
+            const shiftMin = 480, idealCycle = 1.5, maxTheoretical = shiftMin / idealCycle, targetDemand = 220, baselineOutput = 180;
 
-    const shiftMin = 480;
-    const idealCycle = 1.5;
-    const maxTheoretical = shiftMin / idealCycle; // 320 parts
-    const targetDemand = 220;
-    const baselineOutput = 180;
+            function updateOee() {
+                const downtime = Number(downtimeSlider.value);
+                const perfPct = Number(perfSlider.value);
+                const scrapPct = Number(scrapSlider.value);
+                downtimeVal.textContent = downtime;
+                perfVal.textContent = perfPct;
+                scrapVal.textContent = scrapPct.toFixed(1);
 
-    function updateOee() {
-        const downtime = Number(downtimeSlider.value);
-        const perfPct = Number(perfSlider.value);
-        const scrapPct = Number(scrapSlider.value);
+                const runTime = shiftMin - downtime;
+                const availability = runTime / shiftMin;
+                const performance = perfPct / 100;
+                const quality = 1 - (scrapPct / 100);
+                const oee = availability * performance * quality;
 
-        downtimeVal.textContent = downtime;
-        perfVal.textContent = perfPct;
-        scrapVal.textContent = scrapPct.toFixed(1);
+                const goodParts = Math.floor((runTime / idealCycle) * performance * quality);
+                const fillPct = Math.min((goodParts / maxTheoretical) * 100, 100);
+                const diffTarget = goodParts - targetDemand;
+                const unlocked = goodParts - baselineOutput;
 
-        const runTime = shiftMin - downtime;
-        const availability = runTime / shiftMin;
-        const performance = perfPct / 100;
-        const quality = 1 - (scrapPct / 100);
-        const oee = availability * performance * quality;
+                kpiGrid.innerHTML = `
+                    <div class="sp-kpi-card"><span class="sp-kpi-label"><span class="lang-en">Availability</span><span class="lang-tr">Kullanılabilirlik</span></span><span class="sp-kpi-value">${(availability * 100).toFixed(1)}%</span></div>
+                    <div class="sp-kpi-card"><span class="sp-kpi-label"><span class="lang-en">Performance</span><span class="lang-tr">Performans</span></span><span class="sp-kpi-value">${(performance * 100).toFixed(1)}%</span></div>
+                    <div class="sp-kpi-card"><span class="sp-kpi-label"><span class="lang-en">Quality</span><span class="lang-tr">Kalite</span></span><span class="sp-kpi-value">${(quality * 100).toFixed(1)}%</span></div>
+                    <div class="sp-kpi-card highlight"><span class="sp-kpi-label">OEE SCORE</span><span class="sp-kpi-value">${(oee * 100).toFixed(1)}%</span></div>
+                `;
 
-        const goodParts = Math.floor((runTime / idealCycle) * performance * quality);
-        const fillPct = Math.min((goodParts / maxTheoretical) * 100, 100);
-        const diffTarget = goodParts - targetDemand;
-        const unlocked = goodParts - baselineOutput;
+                outputText.innerHTML = `<strong>${goodParts}</strong> / ${targetDemand} <small style="opacity:0.7;">(${unlocked >= 0 ? '+' : ''}${unlocked} vs baseline)</small>`;
+                capBar.style.width = `${fillPct}%`;
+                capBar.style.background = goodParts >= targetDemand
+                    ? 'linear-gradient(90deg, #22c55e, #4ade80)'
+                    : 'linear-gradient(90deg, #8e44ad, #e84393)';
 
-        kpiGrid.innerHTML = `
-            <div class="sp-kpi-card">
-                <span class="sp-kpi-label"><span class="lang-en">Availability</span><span class="lang-tr">Kullanılabilirlik</span></span>
-                <span class="sp-kpi-value">${(availability * 100).toFixed(1)}%</span>
-            </div>
-            <div class="sp-kpi-card">
-                <span class="sp-kpi-label"><span class="lang-en">Performance</span><span class="lang-tr">Performans</span></span>
-                <span class="sp-kpi-value">${(performance * 100).toFixed(1)}%</span>
-            </div>
-            <div class="sp-kpi-card">
-                <span class="sp-kpi-label"><span class="lang-en">Quality</span><span class="lang-tr">Kalite</span></span>
-                <span class="sp-kpi-value">${(quality * 100).toFixed(1)}%</span>
-            </div>
-            <div class="sp-kpi-card highlight">
-                <span class="sp-kpi-label">OEE SCORE</span>
-                <span class="sp-kpi-value">${(oee * 100).toFixed(1)}%</span>
-            </div>
-        `;
+                if (goodParts >= targetDemand) {
+                    verdictEl.style.borderLeftColor = '#4ade80';
+                    verdictEl.style.background = 'rgba(74, 222, 128, 0.08)';
+                    verdictEl.innerHTML = `<span class="lang-en"><span class="sp-winner-tag">★ CAPEX AVOIDED:</span> At <strong>${(oee * 100).toFixed(1)}% OEE</strong>, you produce <strong>${goodParts} good parts/shift</strong> (+${diffTarget} buffer above demand).</span><span class="lang-tr"><span class="sp-winner-tag">★ YATIRIMA GEREK KALMADI:</span> <strong>%${(oee * 100).toFixed(1)} OEE</strong> ile vardiyada <strong>${goodParts} sağlam parça</strong> üreterek hedefi (+${diffTarget} tamponla) geçtin.</span>`;
+                } else {
+                    verdictEl.style.borderLeftColor = '#f43f5e';
+                    verdictEl.style.background = 'rgba(244, 63, 94, 0.08)';
+                    verdictEl.innerHTML = `<span class="lang-en"><strong>SHORTFALL (${diffTarget} parts/shift):</strong> Current OEE is <strong>${(oee * 100).toFixed(1)}%</strong>.</span><span class="lang-tr"><strong>KAPASİTE AÇIĞI (${diffTarget} parça/vardiya):</strong> Mevcut OEE <strong>%${(oee * 100).toFixed(1)}</strong>.</span>`;
+                }
+            }
 
-        outputText.innerHTML = `<strong>${goodParts}</strong> / ${targetDemand} <small style="opacity:0.7;">(${unlocked >= 0 ? '+' : ''}${unlocked} vs baseline)</small>`;
-        capBar.style.width = `${fillPct}%`;
-        capBar.style.background = goodParts >= targetDemand
-            ? 'linear-gradient(90deg, #22c55e, #4ade80)'
-            : 'linear-gradient(90deg, #8e44ad, #e84393)';
-
-        if (goodParts >= targetDemand) {
-            verdictEl.style.borderLeftColor = '#4ade80';
-            verdictEl.style.background = 'rgba(74, 222, 128, 0.08)';
-            verdictEl.innerHTML = `
-                <span class="lang-en">
-                    <span class="sp-winner-tag">★ CAPEX AVOIDED:</span> At <strong>${(oee * 100).toFixed(1)}% OEE</strong>, you produce <strong>${goodParts} good parts/shift</strong> (+${diffTarget} buffer above demand) and unlock <strong>+${unlocked} hidden units</strong> without buying a new machine.
-                </span>
-                <span class="lang-tr">
-                    <span class="sp-winner-tag">★ YATIRIMA GEREK KALMADI:</span> <strong>%${(oee * 100).toFixed(1)} OEE</strong> ile vardiyada <strong>${goodParts} sağlam parça</strong> üreterek hedefi (+${diffTarget} tamponla) geçtin ve yeni tezgah almadan <strong>+${unlocked} adet gizli kapasite</strong> açığa çıkardın.
-                </span>
-            `;
-        } else {
-            verdictEl.style.borderLeftColor = '#f43f5e';
-            verdictEl.style.background = 'rgba(244, 63, 94, 0.08)';
-            verdictEl.innerHTML = `
-                <span class="lang-en">
-                    <strong>SHORTFALL (${diffTarget} parts/shift):</strong> Current OEE is <strong>${(oee * 100).toFixed(1)}%</strong>. Try cutting setup time (SMED) or optimizing CAM feed efficiency before approving a new machine.
-                </span>
-                <span class="lang-tr">
-                    <strong>KAPASİTE AÇIĞI (${diffTarget} parça/vardiya):</strong> Mevcut OEE <strong>%${(oee * 100).toFixed(1)}</strong>. Yeni makine onaylamadan önce setup süresini (SMED) kısaltmayı veya CAM verimini artırmayı dene.
-                </span>
-            `;
-        }
-    }
-
-    downtimeSlider.addEventListener('input', updateOee);
-    perfSlider.addEventListener('input', updateOee);
-    scrapSlider.addEventListener('input', updateOee);
-    updateOee();
-})();
+            downtimeSlider.addEventListener('input', updateOee);
+            perfSlider.addEventListener('input', updateOee);
+            scrapSlider.addEventListener('input', updateOee);
+            updateOee();
+        })();
     </script>
 </body>
 </html>
